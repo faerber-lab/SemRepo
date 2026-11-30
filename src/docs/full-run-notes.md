@@ -196,6 +196,10 @@ Computed directly from the published data with `src/compute_statistics.py`
 | Published GitHub account → SemOpenAlex author pairs | 38,962 |
 | … distinct GitHub accounts / distinct SemOpenAlex authors | 37,609 / 37,903 |
 | Programming languages | 481 |
+| **External links (distinct)** | **1,031,952** |
+| … to LPWC papers / LPWC repositories | 388,547 / 192,825 |
+| … to SemOpenAlex works / SemOpenAlex authors | 267,925 / 38,962 |
+| … to MLSea software | 143,693 |
 
 The 6,733,568 triples counted more than once are about resources that are
 referenced from several collections and written into each of them: GitHub
