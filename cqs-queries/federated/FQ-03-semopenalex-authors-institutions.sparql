@@ -1,0 +1,37 @@
+PREFIX sr:   <https://semrepo.org/ontology/v2#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX bido: <http://purl.org/spar/bido/>
+PREFIX org:  <http://www.w3.org/ns/org#>
+PREFIX dbp:  <https://dbpedia.org/property/>
+
+# "Which GitHub contributors are also authors in SemOpenAlex, what is their
+#  h-index, and at which institutions and in which countries do they work?"
+# SemRepo -> SemOpenAlex (author profiles and institutions)
+SELECT ?login ?commits ?repository ?author ?authorName ?hIndex ?institutionName ?country
+WHERE {
+  {
+    SELECT ?login ?commits ?repository ?author WHERE {
+      ?account sr:githubLogin ?login ;
+               sr:hasExternalLink ?link .
+      ?link sr:linkRelationType ?relation ;
+            sr:linkTarget ?target .
+      FILTER (STR(?relation) = "same person as")
+      BIND (IRI(STR(?target)) AS ?author)
+      ?contribution sr:contributor ?account ;
+                    sr:commitCount ?commits ;
+                    sr:contributionToSnapshot/sr:snapshotOf ?repository .
+    }
+    ORDER BY DESC(?commits)
+    LIMIT 20
+  }
+  SERVICE <https://semopenalex.org/sparql> {
+    ?author foaf:name ?authorName .
+    OPTIONAL { ?author bido:h-index ?hIndex . }
+    OPTIONAL {
+      ?author org:memberOf ?institution .
+      ?institution foaf:name ?institutionName .
+      OPTIONAL { ?institution dbp:countryCode ?country . }
+    }
+  }
+}
+ORDER BY DESC(?commits)
