@@ -10,13 +10,40 @@ Usage (from the repository root):
 
 import csv
 import glob
+import socket
 import sys
 import time
 from pathlib import Path
 
 from rdflib import Graph
+from rdflib.plugins.sparql import prepareQuery
+from rdflib.plugins.sparql.parserutils import CompValue
 
 HERE = Path(__file__).resolve().parent
+socket.setdefaulttimeout(120)   # a remote endpoint that does not answer must not block the run
+
+
+def _has_service(node) -> bool:
+    if isinstance(node, CompValue):
+        return node.name == "ServiceGraphPattern" or any(_has_service(v) for v in node.values())
+    if isinstance(node, (list, tuple)):
+        return any(_has_service(x) for x in node)
+    return False
+
+
+def _bind_join_services(node) -> None:
+    """RDFLib evaluates a SERVICE block once, without the bindings of the preceding
+    patterns, i.e. it would ask the remote endpoint for *all* matching resources.
+    Marking the join as lazy makes RDFLib call the endpoint once per solution with
+    the bound variables passed as VALUES (a bind join), as SPARQL engines do."""
+    if isinstance(node, CompValue):
+        if node.name == "Join" and _has_service(node.get("p2")):
+            node["lazy"] = True
+        for v in node.values():
+            _bind_join_services(v)
+    elif isinstance(node, (list, tuple)):
+        for x in node:
+            _bind_join_services(x)
 
 
 def main(argv: list[str]) -> None:
@@ -31,7 +58,9 @@ def main(argv: list[str]) -> None:
     for query_file in sorted(HERE.glob("FQ-*.sparql")):
         started = time.monotonic()
         try:
-            result = graph.query(query_file.read_text())
+            query = prepareQuery(query_file.read_text())
+            _bind_join_services(query.algebra)
+            result = graph.query(query)
             rows = list(result)
             with (out_dir / f"{query_file.stem}.csv").open("w", newline="", encoding="utf-8") as f:
                 writer = csv.writer(f)
