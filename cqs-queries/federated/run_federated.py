@@ -6,10 +6,12 @@ endpoints. Results are written as CSV to execution-output-samples/.
 Usage (from the repository root):
     python3 cqs-queries/federated/run_federated.py                  # sample-data/
     python3 cqs-queries/federated/run_federated.py <dir with .ttl files>
+    python3 cqs-queries/federated/run_federated.py --debug FQ-05    # log the SERVICE requests of one query
 """
 
 import csv
 import glob
+import re
 import socket
 import sys
 import time
@@ -46,7 +48,70 @@ def _bind_join_services(node) -> None:
             _bind_join_services(x)
 
 
+def _service_blocks(text: str) -> list[tuple[str, str]]:
+    """(endpoint IRI, full 'SERVICE <iri> { ... }' text) for every SERVICE block, in order."""
+    blocks, pos = [], 0
+    while True:
+        m = re.search(r"SERVICE\s*<([^>]+)>\s*\{", text[pos:], re.I)
+        if not m:
+            return blocks
+        start, i, depth = pos + m.start(), pos + m.end(), 1
+        while depth:
+            depth += {"{": 1, "}": -1}.get(text[i], 0)
+            i += 1
+        blocks.append((m.group(1), text[start:i]))
+        pos = i
+
+
+def _fix_service_strings(node, blocks: list) -> None:
+    """RDFLib stores the text of the *first* SERVICE block of a query in every
+    SERVICE node, so with two SERVICE blocks both calls go to the first endpoint.
+    Each node gets the text of its own block (matched by endpoint IRI, in order)."""
+    if isinstance(node, CompValue):
+        if node.name == "ServiceGraphPattern":
+            for i, (iri, block) in enumerate(blocks):
+                if iri == str(node.get("term")):
+                    node["service_string"] = block
+                    blocks.pop(i)
+                    break
+        for v in node.values():
+            _fix_service_strings(v, blocks)
+    elif isinstance(node, (list, tuple)):
+        for x in node:
+            _fix_service_strings(x, blocks)
+
+
+def _log_service_requests() -> None:
+    """Prints method, size, the end of the query and the start of the response of each SERVICE call."""
+    import rdflib.plugins.sparql.evaluate as evaluate
+    from urllib.parse import parse_qs, urlparse
+
+    original = evaluate.urlopen
+
+    def logged(request):
+        method = "POST" if request.data else "GET"
+        query = (parse_qs(request.data.decode()) if request.data else parse_qs(urlparse(request.full_url).query))["query"][0]
+        response = original(request)
+        body = response.read()
+        print(f"   {method} {urlparse(request.full_url).netloc} | query {len(query)} chars | ...{query[-250:]!r}")
+        print(f"   response {response.status}: {body[:400]!r}")
+
+        class Replay:
+            status = response.status
+
+            def read(self):
+                return body
+        return Replay()
+
+    evaluate.urlopen = logged
+
+
 def main(argv: list[str]) -> None:
+    only = None
+    if "--debug" in argv:
+        only = argv[argv.index("--debug") + 1]
+        argv = [a for a in argv if a not in ("--debug", only)]
+        _log_service_requests()
     pattern = f"{argv[0]}/**/*.ttl" if argv else "sample-data/*/rdf/*.ttl"
     graph = Graph()
     for f in glob.glob(pattern, recursive=True):
@@ -55,10 +120,12 @@ def main(argv: list[str]) -> None:
 
     out_dir = HERE / "execution-output-samples"
     out_dir.mkdir(exist_ok=True)
-    for query_file in sorted(HERE.glob("FQ-*.sparql")):
+    for query_file in sorted(HERE.glob(f"{only}*.sparql" if only else "FQ-*.sparql")):
         started = time.monotonic()
         try:
-            query = prepareQuery(query_file.read_text())
+            text = query_file.read_text()
+            query = prepareQuery(text)
+            _fix_service_strings(query.algebra, _service_blocks(text))
             _bind_join_services(query.algebra)
             result = graph.query(query)
             rows = list(result)

@@ -37,7 +37,9 @@ Endpoints: LPWC `https://linkedpaperswithcode.com/sparql`, SemOpenAlex
 (or another directory) and writes the results to `execution-output-samples/`.
 By default RDFLib sends a `SERVICE` block once, without the values bound by the
 rest of the query; the script makes it send one request per solution with these
-values (a bind join), so the remote endpoints only receive small queries:
+values (a bind join), so the remote endpoints only receive small queries. It
+also works around an RDFLib issue with several `SERVICE` blocks in one query
+(RDFLib sends all of them to the endpoint of the first block):
 
 ```bash
 python3 cqs-queries/federated/run_federated.py
