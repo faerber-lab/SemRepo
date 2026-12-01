@@ -5,7 +5,7 @@
 
 1. **Data Access**: RDF data dumps are available via Zenodo [DOI:10.5281/zenodo.15399467](https://doi.org/10.5281/zenodo.15399467) and are periodically updated (see [Maintenance](#maintenance)).
 
-2. **Query Services**: SemRepo is hosted in a public triple store with a SPARQL endpoint: [https://semrepo.org/sparql](https://semrepo.org/sparql). Please note that the endpoint is currently under maintenance and may not return the latest data.
+2. **Query Services**: SemRepo is hosted in a public triple store with a SPARQL endpoint: [https://semrepo.org/sparql](https://semrepo.org/sparql). _Please note that the endpoint is currently under maintenance and may not return the latest data._
 
 3. **Open-source Pipeline**: The complete source code for SemRepo construction is provided to support future extensions and customization. Please note that the construction pipeline is currently being reorganized to improve its structure and maintainability; for the latest update, refer to [semrepo-v2-dev](https://github.com/faerber-lab/SemRepo/tree/semrepo-v2-dev/) branch.
 
