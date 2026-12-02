@@ -1,10 +1,11 @@
 # SemRepo-V2 Competency Questions
 
-SemRepo-V2 is evaluated against 40 Competency Questions (CQs) designed to capture representative information needs in software repository analytics. The CQs were formulated and reviewed by domain experts to reflect concrete information needs, particularly those of researchers in scholarly analytics, research software engineers, and software maintainers.
+SemRepo-V2 is evaluated against 50 Competency Questions (CQs) designed to capture representative information needs in software repository analytics and scholarly ecosystem. The CQs were formulated and reviewed by domain experts to reflect concrete information needs, particularly those of researchers in scholarly analytics, research software engineers, and software maintainers.
 
-The complete set of 40 CQs along with their corresponding SPARQL queries are available in this directory.
+The complete set of 50 CQs along with their corresponding SPARQL queries and execution output examples are available in this directory.
 
 ## Contents
 - [competency_questions_v2.json](competency_questions_v2.json): structured CQ metadata.
-- [sparql/CQ-XX.sparql](./sparql): SPARQL query per CQ along with their executed output example.
+- [sparql/CQ-XX.sparql](./sparql): SPARQL query examples to execute the CQ along with their executed output examples.
+- [federated/FQ-XX.sparql](./federated): SPARQL query examples (federated) to execute the CQ along with their executed output examples.
 - [cqs.py](cqs.py): script to analyze the CQ statistics.
