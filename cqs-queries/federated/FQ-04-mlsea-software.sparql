@@ -1,8 +1,8 @@
 PREFIX sr: <https://semrepo.org/ontology/v2#>
 
+# "Which scholarly artifacts, such as datasets, models, experimental settings, are connected to repositories and their associated publications?"
 # "What does MLSea record about the software of a SemRepo repository?"
-# SemRepo -> MLSea. The query lists all properties of the linked MLSea software
-# resources, so it does not depend on specific MLSea (MLSO) properties.
+# SemRepo -> MLSea. The query lists all properties of the linked MLSea software resources, so it does not depend on specific MLSea (MLSO) properties.
 # Note: the MLSea-KG endpoint (https://w3id.org/mlsea-kg) returned
 # "502 Bad Gateway" on 2026-12-01, so this query could not be tested then.
 SELECT ?repository ?software ?property ?value
@@ -21,4 +21,22 @@ WHERE {
   SERVICE <https://w3id.org/mlsea-kg> {
     ?software ?property ?value .
   }
+}
+
+## current testable query
+PREFIX sr: <https://semrepo.org/ontology/v2#>
+
+SELECT ?repository ?software 
+WHERE {
+  {
+    SELECT ?repository ?software WHERE {
+      ?repository a sr:Repository ;
+                  sr:hasExternalLink ?link .
+      ?link sr:targetKnowledgeGraph ?kg ;
+            sr:linkTarget ?target .
+      FILTER (STR(?kg) = "MLSea")
+      BIND (IRI(STR(?target)) AS ?software)
+    }
+    LIMIT 5
+}
 }
