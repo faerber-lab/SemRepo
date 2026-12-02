@@ -814,30 +814,38 @@
       "link relation type",
       "target knowledge graph"
     ],
-    "queryFile": "CQ-42.sparql",
+    "queryFile": "sparql/CQ-42.sparql",
     "status": "fully answerable",
     "executionStatus": "executed"
   },
-    {
-    "id": "CQ-43",
-    "category": "Scholarly Relationships and Ecosystem",
-    "naturalLanguageQuestion": "What is the citation impact of papers associated with repositories, including citation counts?",
-    "requires": [
-      "ExternalLink",
-      "linkTarget",
-      "targetKnowledgeGraph",
-      "citation counts"
-    ],
-    "expectedOutput": [
-      "repository IRI",
-      "paper target IRI",
-      "knowledge graph",
-      "citation count"
-    ],
-    "queryFile": "sparql/CQ-43.sparql",
-    "status": "partially answerable",
-    "executionStatus": "executed"
-  },
+  {
+  "id": "CQ-43",
+  "category": "Scholarly Relationships and Ecosystem",
+  "naturalLanguageQuestion": "How are repository popularity metrics related to the scholarly impact (e.g., citation) of the publications they officially implement?",
+  "requires": [
+    "repository",
+    "repository star count",
+    "repository fork count",
+    "external links",
+    "link relation type",
+    "target knowledge graph",
+    "linked scholarly works",
+    "publication metadata",
+    "citation count"
+  ],
+  "expectedOutput": [
+    "repository identifier",
+    "repository star count",
+    "repository fork count",
+    "publication identifier",
+    "publication title",
+    "publication year",
+    "citation count"
+  ],
+  "queryFile": "federated/FQ-02-semopenalex-citations.sparql",
+  "status": "fully answerable",
+  "executionStatus": "executed"
+},
   {
     "id": "CQ-44",
     "category": "Scholarly Relationships and Ecosystem",
@@ -854,7 +862,7 @@
       "publication identifier",
       "implementation relationship"
     ],
-    "queryFile": "CQ-44.sparql",
+    "queryFile": "sparql/CQ-44.sparql",
     "status": "fully answerable",
     "executionStatus": "executed"
   },
@@ -877,7 +885,7 @@
       "publication identifier",
       "author relationship"
     ],
-    "queryFile": "CQ-45.sparql",
+    "queryFile": "sparql/CQ-45.sparql",
     "status": "fully answerable",
     "executionStatus": "executed"
   },
@@ -897,7 +905,7 @@
       "new owner",
       "transfer date"
     ],
-    "queryFile": "CQ-46.sparql",
+    "queryFile": "sparql/CQ-46.sparql",
     "status": "partially answerable",
     "executionStatus": "executed"
   },
@@ -917,8 +925,81 @@
       "distinct knowledge graphs",
       "number of knowledge graphs"
     ],
-    "queryFile": "CQ-47.sparql",
+    "queryFile": "sparql/CQ-47.sparql",
     "status": "fully answerable",
     "executionStatus": "executed"
   }
+  {
+  "id": "CQ-48",
+  "category": "Scholarly Relationships and Ecosystem",
+  "naturalLanguageQuestion": "For popular repositories, which publications are they linked to, and what scholarly metadata is associated with these publications (e.g., conferences and tasks?)",
+  "requires": [
+    "repository",
+    "repository star count",
+    "external links",
+    "link relation type",
+    "target knowledge graph",
+    "linked paper metadata",
+    "conference",
+    "task"
+  ],
+  "expectedOutput": [
+    "repository identifier",
+    "repository star count",
+    "linked paper identifiers",
+    "paper titles",
+    "conference acronyms",
+    "task names"
+  ],
+  "queryFile": "federated/FQ-01-lpwc-tasks-conferences.sparql",
+  "status": "fully answerable",
+  "executionStatus": "executed"
+},
+  {
+  "id": "CQ-49",
+  "category": "Scholarly Relationships and Ecosystem",
+  "naturalLanguageQuestion": "Who are the most active repository contributors, and what are their associated scholarly profiles and institutional affiliations?",
+  "requires": [
+    "GitHub account",
+    "contribution data",
+    "commit count",
+    "repository",
+    "external links",
+    "person identity matching",
+    "author metadata",
+    "institutional affiliation"
+  ],
+  "expectedOutput": [
+    "GitHub login",
+    "commit count",
+    "repository identifier",
+    "author identifier",
+    "author name",
+    "author h-index",
+    "institution name",
+    "institution country"
+  ],
+  "queryFile": "federated/FQ-03-semopenalex-authors-institutions.sparql",
+  "status": "fully answerable",
+  "executionStatus": "executed"
+},
+  {
+  "id": "CQ-50",
+  "category": "Scholarly Relationships and Ecosystem",
+  "naturalLanguageQuestion": "Which scholarly artifacts, such as datasets, models, experimental settings, are connected to repositories and their associated publications?",
+  "requires": [
+    "repository",
+    "external links",
+    "linked scholarly artifacts",
+  ],
+  "expectedOutput": [
+    "repository identifier",
+    "scholarly artifact identifier",
+    "linked scholarly artifacts",
+    "metadata value"
+  ],
+  "queryFile": "federated/FQ-04-mlsea-software.sparql",
+  "status": "partially answerable",
+  "executionStatus": "executed"
+}
 ]
