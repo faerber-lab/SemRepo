@@ -1,7 +1,7 @@
 [
   {
     "id": "CQ-01",
-    "category": "Core Repository Retrieval",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "Which repositories are recorded in SemRepo, together with their stable GitHub identifiers and canonical URLs?",
     "requires": [
       "Repository",
@@ -19,7 +19,7 @@
   },
   {
     "id": "CQ-02",
-    "category": "Core Repository Retrieval",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "Which repository snapshots belong to each repository, and when were they collected?",
     "requires": [
       "Repository",
@@ -38,7 +38,7 @@
   },
   {
     "id": "CQ-03",
-    "category": "Core Repository Retrieval",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "What is the latest available snapshot for each repository?",
     "requires": [
       "Repository",
@@ -57,7 +57,7 @@
   },
   {
     "id": "CQ-04",
-    "category": "Core Repository Retrieval",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "What repository name, full name, description and homepage URL were recorded in each snapshot?",
     "requires": [
       "RepositorySnapshot",
@@ -79,7 +79,7 @@
   },
   {
     "id": "CQ-05",
-    "category": "Core Repository Retrieval",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "Which repositories are archived, and what was their archived status at snapshot time?",
     "requires": [
       "Repository",
@@ -99,7 +99,7 @@
   },
   {
     "id": "CQ-06",
-    "category": "Software Analytics",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "Which repositories have the highest star counts in their latest snapshots?",
     "requires": [
       "Repository",
@@ -119,7 +119,7 @@
   },
   {
     "id": "CQ-07",
-    "category": "Software Analytics",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "Which repositories have the largest number of forks in their latest snapshots?",
     "requires": [
       "Repository",
@@ -139,8 +139,8 @@
   },
   {
     "id": "CQ-08",
-    "category": "Software Analytics",
-    "naturalLanguageQuestion": "Which repositories have the highest number of open Software Analytics?",
+    "category": "Repository Discovery and Analytics",
+    "naturalLanguageQuestion": "Which repositories have the highest number of open issues and pull requests?",
     "requires": [
       "Repository",
       "RepositorySnapshot",
@@ -157,7 +157,7 @@
   },
   {
     "id": "CQ-09",
-    "category": "Software Analytics",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "Which repositories have been pushed to most recently?",
     "requires": [
       "Repository",
@@ -175,7 +175,7 @@
   },
   {
     "id": "CQ-10",
-    "category": "Software Analytics",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "Which repositories have not received a push for more than one year relative to a supplied cutoff date?",
     "requires": [
       "RepositorySnapshot",
@@ -192,7 +192,7 @@
   },
   {
     "id": "CQ-11",
-    "category": "Software Analytics",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "How do star counts for a repository change across its collected snapshots?",
     "requires": [
       "Repository",
@@ -212,7 +212,7 @@
   },
   {
     "id": "CQ-12",
-    "category": "Software Analytics",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "Which repositories are forks, and what are their recorded sizes?",
     "requires": [
       "RepositorySnapshot",
@@ -230,7 +230,7 @@
   },
   {
     "id": "CQ-13",
-    "category": "Software Analytics",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "Which GitHub accounts own repositories in each snapshot?",
     "requires": [
       "RepositorySnapshot",
@@ -250,7 +250,7 @@
   },
   {
     "id": "CQ-14",
-    "category": "Software Analytics",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "What public profile information is recorded for each GitHub account?",
     "requires": [
       "GitHubAccount",
@@ -274,7 +274,7 @@
   },
   {
     "id": "CQ-15",
-    "category": "Software Analytics",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "Which GitHub accounts have the largest follower counts?",
     "requires": [
       "GitHubAccount",
@@ -291,7 +291,7 @@
   },
   {
     "id": "CQ-16",
-    "category": "Software Analytics",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "Which GitHub accounts have the largest number of public repositories?",
     "requires": [
       "GitHubAccount",
@@ -308,7 +308,7 @@
   },
   {
     "id": "CQ-17",
-    "category": "Software Analytics",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "Which accounts have contributed commits to repository snapshots?",
     "requires": [
       "Contribution",
@@ -327,7 +327,7 @@
   },
   {
     "id": "CQ-18",
-    "category": "Software Analytics",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "Which contributors have the highest recorded commit counts?",
     "requires": [
       "Contribution",
@@ -345,7 +345,7 @@
   },
   {
     "id": "CQ-19",
-    "category": "Software Analytics",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "Which programming languages are used in each repository snapshot, and how many bytes are attributed to each?",
     "requires": [
       "LanguageUsage",
@@ -366,7 +366,7 @@
   },
   {
     "id": "CQ-20",
-    "category": "Software Analytics",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "What primary programming language did GitHub report for each repository snapshot?",
     "requires": [
       "RepositorySnapshot",
@@ -385,7 +385,7 @@
   },
   {
     "id": "CQ-21",
-    "category": "Software Analytics",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "Which repositories are associated with a given programming language?",
     "requires": [
       "Repository",
@@ -405,7 +405,7 @@
   },
   {
     "id": "CQ-22",
-    "category": "Software Analytics",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "Which repositories have a detected software license, and what SPDX identifier does it have?",
     "requires": [
       "RepositorySnapshot",
@@ -426,7 +426,7 @@
   },
   {
     "id": "CQ-23",
-    "category": "Software Analytics",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "Which repositories have no detected license in their recorded snapshots?",
     "requires": [
       "RepositorySnapshot",
@@ -442,7 +442,7 @@
   },
   {
     "id": "CQ-24",
-    "category": "Software Analytics",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "Which topics are assigned to each repository snapshot?",
     "requires": [
       "RepositorySnapshot",
@@ -462,7 +462,7 @@
   },
   {
     "id": "CQ-25",
-    "category": "Software Analytics",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "Which topics are most frequently assigned across repository snapshots?",
     "requires": [
       "RepositorySnapshot",
@@ -480,8 +480,8 @@
   },
   {
     "id": "CQ-26",
-    "category": "Software Analytics",
-    "naturalLanguageQuestion": "Which Software Analytics belong to each repository?",
+    "category": "Repository Discovery and Analytics",
+    "naturalLanguageQuestion": "Which issues and pull requests belong to each repository?",
     "requires": [
       "Repository",
       "hasIssue",
@@ -503,8 +503,8 @@
   },
   {
     "id": "CQ-27",
-    "category": "Software Analytics",
-    "naturalLanguageQuestion": "Which Software Analytics are currently recorded as open?",
+    "category": "Repository Discovery and Analytics",
+    "naturalLanguageQuestion": "Which issues and pull requests are currently recorded as open?",
     "requires": [
       "Issue",
       "issueState",
@@ -523,7 +523,7 @@
   },
   {
     "id": "CQ-28",
-    "category": "Software Analytics",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "Who authored each issue or pull request?",
     "requires": [
       "Issue",
@@ -542,7 +542,7 @@
   },
   {
     "id": "CQ-29",
-    "category": "Software Analytics",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "Which pull requests have been merged, and when were they merged?",
     "requires": [
       "PullRequest",
@@ -562,7 +562,7 @@
   },
   {
     "id": "CQ-30",
-    "category": "Software Analytics",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "Which issues or pull requests have the most comments?",
     "requires": [
       "Issue",
@@ -580,8 +580,8 @@
   },
   {
     "id": "CQ-31",
-    "category": "Software Analytics",
-    "naturalLanguageQuestion": "Which labels are attached to Software Analytics?",
+    "category": "Repository Discovery and Analytics",
+    "naturalLanguageQuestion": "Which labels are attached to issues and pull requests?",
     "requires": [
       "Issue",
       "issueLabel",
@@ -598,7 +598,7 @@
   },
   {
     "id": "CQ-32",
-    "category": "External Scholarly Linking",
+    "category": "Scholarly and Research Artifact Integration",
     "naturalLanguageQuestion": "Which repositories are linked to entities in external knowledge graphs?",
     "requires": [
       "Repository",
@@ -618,7 +618,7 @@
   },
   {
     "id": "CQ-33",
-    "category": "External Scholarly Linking",
+    "category": "Scholarly and Research Artifact Integration",
     "naturalLanguageQuestion": "Which GitHub accounts are linked to entities in external knowledge graphs?",
     "requires": [
       "GitHubAccount",
@@ -638,7 +638,7 @@
   },
   {
     "id": "CQ-34",
-    "category": "External Scholarly Linking",
+    "category": "Scholarly and Research Artifact Integration",
     "naturalLanguageQuestion": "What relation type and linking method were recorded for each external link?",
     "requires": [
       "ExternalLink",
@@ -660,7 +660,7 @@
   },
   {
     "id": "CQ-35",
-    "category": "External Scholarly Linking",
+    "category": "Scholarly and Research Artifact Integration",
     "naturalLanguageQuestion": "Which external links have confidence scores above a selected threshold?",
     "requires": [
       "ExternalLink",
@@ -678,7 +678,7 @@
   },
   {
     "id": "CQ-36",
-    "category": "External Scholarly Linking",
+    "category": "Scholarly and Research Artifact Integration",
     "naturalLanguageQuestion": "Which repository-paper links are supported by the paper mentioning the repository?",
     "requires": [
       "ExternalLink",
@@ -698,7 +698,7 @@
   },
   {
     "id": "CQ-37",
-    "category": "External Scholarly Linking",
+    "category": "Scholarly and Research Artifact Integration",
     "naturalLanguageQuestion": "Which repository-paper links are supported by the repository mentioning the paper?",
     "requires": [
       "ExternalLink",
@@ -718,7 +718,7 @@
   },
   {
     "id": "CQ-38",
-    "category": "Collection and Resolution Provenance",
+    "category": "Data Provenance and Traceability",
     "naturalLanguageQuestion": "Which collection activities were attempted, and what URL and source were used?",
     "requires": [
       "CollectionActivity",
@@ -738,7 +738,7 @@
   },
   {
     "id": "CQ-39",
-    "category": "Collection and Resolution Provenance",
+    "category": "Data Provenance and Traceability",
     "naturalLanguageQuestion": "What was the outcome of each collection activity?",
     "requires": [
       "CollectionActivity",
@@ -757,7 +757,7 @@
   },
   {
     "id": "CQ-40",
-    "category": "Collection and Resolution Provenance",
+    "category": "Data Provenance and Traceability",
     "naturalLanguageQuestion": "Which successful collection activities resulted in a repository?",
     "requires": [
       "CollectionActivity",
@@ -776,7 +776,7 @@
   },
   {
     "id": "CQ-41",
-    "category": "Collection and Resolution Provenance",
+    "category": "Data Provenance and Traceability",
     "naturalLanguageQuestion": "How were originally recorded repository URLs resolved, including redirects and resolution status?",
     "requires": [
       "SourceRepositoryLink",
@@ -798,7 +798,7 @@
   },
   {
     "id": "CQ-42",
-    "category": "Scholarly Relationships and Ecosystem",
+    "category": "Scholarly and Research Artifact Integration",
     "naturalLanguageQuestion": "Which repositories are associated with a scientific publication?",
     "requires": [
       "repository",
@@ -820,7 +820,7 @@
   },
   {
   "id": "CQ-43",
-  "category": "Scholarly Relationships and Ecosystem",
+  "category": "Scholarly and Research Artifact Integration",
   "naturalLanguageQuestion": "How are repository popularity metrics related to the scholarly impact (e.g., citation) of the publications they officially implement?",
   "requires": [
     "repository",
@@ -848,7 +848,7 @@
 },
   {
     "id": "CQ-44",
-    "category": "Scholarly Relationships and Ecosystem",
+    "category": "Scholarly and Research Artifact Integration",
     "naturalLanguageQuestion": "Which repositories are identified as official implementations of a scientific publication?",
     "requires": [
       "repository",
@@ -868,7 +868,7 @@
   },
   {
     "id": "CQ-45",
-    "category": "Scholarly Relationships and Ecosystem",
+    "category": "Scholarly and Research Artifact Integration",
     "naturalLanguageQuestion": "Which GitHub contributors are also authors of publications associated with a repository?",
     "requires": [
       "repository",
@@ -891,7 +891,7 @@
   },
    {
     "id": "CQ-46",
-    "category": "Software Analytics",
+    "category": "Repository Discovery and Analytics",
     "naturalLanguageQuestion": "Which repositories have experienced ownership transfers, and what were the previous and new owners with transfer dates?",
     "requires": [
       "RepositorySnapshot",
@@ -911,7 +911,7 @@
   },
   {
     "id": "CQ-47",
-    "category": "External Scholarly Linking",
+    "category": "Scholarly and Research Artifact Integration",
     "naturalLanguageQuestion": "Which repositories are linked to publications across multiple scholarly knowledge graphs?",
     "requires": [
       "repository",
@@ -928,10 +928,11 @@
     "queryFile": "sparql/CQ-47.sparql",
     "status": "fully answerable",
     "executionStatus": "executed"
-  },
+  }
+  ,
   {
   "id": "CQ-48",
-  "category": "Scholarly Relationships and Ecosystem",
+  "category": "Scholarly and Research Artifact Integration",
   "naturalLanguageQuestion": "For popular repositories, which publications are they linked to, and what scholarly metadata is associated with these publications (e.g., conferences and tasks?)",
   "requires": [
     "repository",
@@ -957,7 +958,7 @@
 },
   {
   "id": "CQ-49",
-  "category": "Scholarly Relationships and Ecosystem",
+  "category": "Scholarly and Research Artifact Integration",
   "naturalLanguageQuestion": "Who are the most active repository contributors, and what are their associated scholarly profiles and institutional affiliations?",
   "requires": [
     "GitHub account",
@@ -985,7 +986,7 @@
 },
   {
   "id": "CQ-50",
-  "category": "Scholarly Relationships and Ecosystem",
+  "category": "Scholarly and Research Artifact Integration",
   "naturalLanguageQuestion": "Which scholarly artifacts, such as datasets, models, experimental settings, are connected to repositories and their associated publications?",
   "requires": [
     "repository",
