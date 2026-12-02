@@ -4,6 +4,7 @@ PREFIX bido: <http://purl.org/spar/bido/>
 PREFIX org:  <http://www.w3.org/ns/org#>
 PREFIX dbp:  <https://dbpedia.org/property/>
 
+# "Who are the most active repository contributors, and what are their associated scholarly profiles (e.g., h-index) and institutional affiliations?"
 # "Which GitHub contributors are also authors in SemOpenAlex, what is their
 #  h-index, and at which institutions and in which countries do they work?"
 # SemRepo -> SemOpenAlex (author profiles and institutions)
