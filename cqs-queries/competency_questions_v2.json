@@ -928,7 +928,7 @@
     "queryFile": "sparql/CQ-47.sparql",
     "status": "fully answerable",
     "executionStatus": "executed"
-  }
+  },
   {
   "id": "CQ-48",
   "category": "Scholarly Relationships and Ecosystem",
@@ -990,7 +990,7 @@
   "requires": [
     "repository",
     "external links",
-    "linked scholarly artifacts",
+    "linked scholarly artifacts"
   ],
   "expectedOutput": [
     "repository identifier",
