@@ -140,7 +140,7 @@ it.
 | Repositories that hit the issue cap (1,000) | 840 |
 | Repositories that hit the contributor cap (100) | 780 |
 
-Fewer than 0.5% of the repositories hit either cap.
+Fewer than 0.5% of the repositories hit each cap.
 
 Language names unified (GitHub reports some languages with different
 spellings; one language node must have one name, so the most frequent
@@ -241,7 +241,7 @@ links are produced by the linking script.
 
 ### 6.1 Automatic
 
-- **Unit and integration tests:** 137 tests (`pytest`), run before every push.
+- **Unit and integration tests:** 143 tests (`pytest`), run before every push.
   Every bug in §7 has a regression test that fails on the old code and passes
   on the fix.
 - **Syntactic validity:** all 280 Turtle files (40 collections × 7) were
