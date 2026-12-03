@@ -1,14 +1,20 @@
+# provenance
 PREFIX sr:      <https://semrepo.org/ontology/v2#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
 PREFIX lpwc:    <https://linkedpaperswithcode.com/property/>
 PREFIX dbpprop: <http://dbpedia.org/property/>
+PREFIX org:     <http://www.w3.org/ns/org#>
+PREFIX dbp:     <http://dbpedia.org/property/>
 
 SELECT DISTINCT
        ?repository
        ?paper
+       ?title
        ?conference
        ?taskName
        ?authorName
+       ?institutionName
 WHERE {
   {
     SELECT DISTINCT ?repository ?paper ?author WHERE {
@@ -42,16 +48,29 @@ WHERE {
     LIMIT 20
   }
 
+  # LPWC publication metadata
   SERVICE <https://linkedpaperswithcode.com/sparql> {
+    ?paper dcterms:title ?title .
+
     OPTIONAL {
       ?paper lpwc:hasConference/dbpprop:acronym ?conference .
     }
+
     OPTIONAL {
       ?paper lpwc:hasTask/foaf:name ?taskName .
     }
   }
 
+  # SemOpenAlex author and institution metadata
   SERVICE <https://semopenalex.org/sparql> {
     ?author foaf:name ?authorName .
+
+    OPTIONAL {
+      ?author org:memberOf ?institution .
+      ?institution foaf:name ?institutionName .
+      OPTIONAL {
+        ?institution dbp:countryCode ?country .
+      }
+    }
   }
 }
