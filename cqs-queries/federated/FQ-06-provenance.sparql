@@ -1,0 +1,57 @@
+PREFIX sr:      <https://semrepo.org/ontology/v2#>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX lpwc:    <https://linkedpaperswithcode.com/property/>
+PREFIX dbpprop: <http://dbpedia.org/property/>
+
+SELECT DISTINCT
+       ?repository
+       ?paper
+       ?conference
+       ?taskName
+       ?authorName
+WHERE {
+  {
+    SELECT DISTINCT ?repository ?paper ?author WHERE {
+      # Repository -> LPWC publication
+      ?repository a sr:Repository ;
+                  sr:hasExternalLink ?paperLink .
+
+      ?paperLink sr:targetKnowledgeGraph ?kg ;
+                 sr:linkRelationType ?paperRelation ;
+                 sr:linkTarget ?paperTarget .
+
+      FILTER (STR(?kg) = "LPWC")
+      FILTER (STR(?paperRelation) = "official implementation of")
+
+      BIND (IRI(STR(?paperTarget)) AS ?paper)
+
+      # Repository -> contribution -> GitHub account -> SemOpenAlex author
+      ?account sr:githubLogin ?login ;
+               sr:hasExternalLink ?authorLink .
+
+      ?authorLink sr:linkRelationType ?authorRelation ;
+                  sr:linkTarget ?authorTarget .
+
+      FILTER (STR(?authorRelation) = "same person as")
+
+      BIND (IRI(STR(?authorTarget)) AS ?author)
+
+      ?contribution sr:contributor ?account ;
+                    sr:contributionToSnapshot/sr:snapshotOf ?repository .
+    }
+    LIMIT 20
+  }
+
+  SERVICE <https://linkedpaperswithcode.com/sparql> {
+    OPTIONAL {
+      ?paper lpwc:hasConference/dbpprop:acronym ?conference .
+    }
+    OPTIONAL {
+      ?paper lpwc:hasTask/foaf:name ?taskName .
+    }
+  }
+
+  SERVICE <https://semopenalex.org/sparql> {
+    ?author foaf:name ?authorName .
+  }
+}
