@@ -1,0 +1,17 @@
+PREFIX sr: <https://semrepo.org/ontology/v2#>
+
+SELECT
+    ?label
+    (COUNT(DISTINCT ?issue) AS ?totalIssues)
+    (COUNT(DISTINCT IF(?status = "closed", ?issue, UNDEF)) AS ?closedIssues)
+    (COUNT(DISTINCT IF(?status = "open", ?issue, UNDEF)) AS ?openIssues)
+WHERE {
+    ?issue a sr:Issue ;
+           sr:issueLabel ?label ;
+           sr:issueState ?status .
+
+    FILTER (LCASE(STR(?status)) IN ("open", "closed"))
+}
+GROUP BY ?label
+ORDER BY DESC(?totalIssues)
+LIMIT 10
