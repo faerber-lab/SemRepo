@@ -122,6 +122,26 @@ checkpoint;
 
 Then monitor the progress as above.
 
+### IMPORTANT: SQL Permissions for Federated Queries
+
+To enable federated SPARQL queries (`SERVICE`) connecting to external knowledge graphs, grant the required permissions to the Virtuoso `SPARQL` user.
+
+Connect to Virtuoso using an administrator account (`dba`) and 
+
+```bash
+docker exec -it CONTAINER_NAME \
+  isql 1111 dba PASSWORD
+```
+
+and execute:
+
+```sql
+GRANT SELECT ON "DB.DBA.SPARQL_SINV_2" TO "SPARQL";
+GRANT EXECUTE ON "DB.DBA.SPARQL_SINV_IMP" TO "SPARQL";
+```
+
+These permissions allow the SPARQL service to access the internal views and procedures required for federated query execution.
+
 ### Other Settings
 
 Additional configuration options for Virtuoso can be adjusted in the: ```virtuoso.ini```
