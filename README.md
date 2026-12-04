@@ -16,7 +16,7 @@
 - [Ontology and Metadata Descriptions](#ontology-and-metadata-descriptions)
 - [Key Statistics](#key-statistics)
 - [Construction and Validation Pipeline](#construction-and-validation-pipeline)
-- [Example Usage: CQs, Use Cases, Queries](#example-usage)
+- [Query and Usage Examples](#query-and-usage-examples)
 - [Repository Structure](#repository-structure)
 - [License](#license)
 - [FAIR, Sustainability, and Ethical Compliance](#fair-sustainability-and-ethical-compliance)
@@ -31,13 +31,15 @@
 Following Linked Open Data and FAIR best practices, SemRepo provides machine-readable ontology and dataset metadata descriptions:
 
 - [SemRepo Ontology (OWL)](./ontologies/semrepo-v2.ttl)
-- [DCAT + VoID + PROV-O Description](./data/semrepov2-dcat-void-prov.ttl) — A DCAT + VoID dataset metadata file with PROV-O provenance and full ETL pipeline documentation
+- [DCAT + VoID + PROV-O Description](./ontologies) — A DCAT + VoID + PROV-O dataset metadata file
 
-![Knowledge Graph Schema](https://raw.githubusercontent.com/faerber-lab/SemRepo/main/assets/kg-schema.png)
+_figure to be updated_
+
+![Knowledge Graph Schema](./assets/semrepo-v2-full.png)
 
 ## Key Statistics
 
-The following statistics are reported as of November 2026. 
+The following statistics are reported as of November 2026. _to be updated_
 
 - **Repository**: 197,566  
 - **Issues**: 2,609,510  
@@ -61,9 +63,9 @@ To explore the knowledge graph and query the data using SPARQL, the RDF data nee
 
 ### Data Validation
 
-_to be updated._ To validate the syntactistructural consistency of the knowledge graph, run the queries here: [src/evaluation/](./src/evaluation/). These checks targeted various aspects of structural consistency, such as missing required properties, invalid or unexpected datatypes, and inconsistent class assignments. 
+_to be updated._ structural consistency of the knowledge graph, run the queries here: [src/evaluation/](./src/evaluation/). These checks targeted various aspects of structural consistency, such as missing required properties, invalid or unexpected datatypes, and inconsistent class assignments. 
 
-Additionally, the coverage and validity was evaluated using [N] competency questions (CQs) defined by expert to assess the graph's core retrieval and relational capabilities. For each CQ, a SPARQL query was executed, and the results were manually compared with the expected answers. See the CQs and their SPARQL queries here: [cqs-queries](./cqs-queries)
+Additionally, the coverage and validity was evaluated using 50 competency questions (CQs) defined by expert to assess the graph's core retrieval and relational capabilities. For each CQ, a SPARQL query was executed, and the results were manually compared with the expected answers. See the CQs and their SPARQL queries here: [cqs-queries](./cqs-queries)
 
 ## Query and Usage Examples
 
@@ -74,11 +76,9 @@ We provide SPARQL query examples for exploring the knowledge graph; refer to [cq
 - `/assets` — figures and other materials
 - `/cqs-queries` — competency questions and query examples
 - `/ontologies` — Ontology and machine-readable data description files 
-- `/src-v1` — Source code for previous version of SemRepo
+- `/semrepo-v1` — Previous version of SemRepo
 - sample-data
 - `/src` — Complete implementation source code and documentation
-- `/assets` — figures and other materials
-- `/usecase-examples` — figures and other materials
 - `/virtuoso` – Docker settings for the Virtuoso triple store.
 - requirements.txt
 
