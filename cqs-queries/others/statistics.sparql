@@ -1,0 +1,33 @@
+##Distribution of external links by target knowledge graph and relation type 
+PREFIX sr: <https://semrepo.org/ontology/v2#>
+
+SELECT ?targetKG ?relationType
+       (COUNT(DISTINCT ?externalLink) AS ?total)
+WHERE {
+    ?externalLink a sr:ExternalLink ;
+                  sr:targetKnowledgeGraph ?targetKG ;
+                  sr:linkRelationType ?relationType .
+}
+GROUP BY ?targetKG ?relationType
+ORDER BY ?targetKG DESC(?total)
+
+## Identify relationship predicates (equivalent to discovering link predicates), this identifies predicates whose objects are RDF resources rather than literals.
+SELECT
+    ?predicate
+    (COUNT(*) AS ?tripleCount)
+FROM <https://semrepo.org>
+
+WHERE {
+    ?subject ?predicate ?object .
+    FILTER(isIRI(?object) || isBlank(?object))
+}
+GROUP BY ?predicate
+ORDER BY DESC(?tripleCount)
+
+## Discover all predicates used in the KG
+SELECT DISTINCT ?predicate
+FROM <https://semrepo.org>
+WHERE {
+    ?subject ?predicate ?object .
+}
+ORDER BY ?predicate
