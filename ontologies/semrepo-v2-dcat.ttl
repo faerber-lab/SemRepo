@@ -1,0 +1,158 @@
+@prefix void:    <http://rdfs.org/ns/void#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+
+@prefix semrepo: <https://semrepo.org/ontology/v2#> .
+@prefix dbpedia: <http://dbpedia.org/property/> .
+@prefix lpwc:    <https://linkedpaperswithcode.com/property/> .
+
+
+# ==================================================
+# Dataset description
+# ==================================================
+
+<https://semrepo.org/>
+    a void:Dataset ;
+
+    foaf:homepage <https://semrepo.org/> ;
+
+    dcterms:title "SemRepo-V2 Knowledge Graph"@en ;
+
+    dcterms:description
+        "SemRepo-V2 is an RDF knowledge graph of GitHub repositories linked to scientific research, integrating repository metadata with scholarly knowledge graphs for large-scale analysis of software within the broader scientific research ecosystem. SemRepo-V2 offers a redesigned ontology and schema for a more expressive and comprehensive representation of software repositories within the scholarly ecosystem."@en ;
+
+    void:sparqlEndpoint <https://semrepo.org/sparql> ;
+
+    dcterms:creator
+        :Michael_Faerber ,
+        :Goktug_Varan ,
+        :Yuni_Susanti ;
+
+    dcterms:publisher :ScaDSAI_TUDresden ;
+
+    dcterms:source
+        <https://github.com/faerber-lab/SemRepo> ;
+
+    dcterms:modified "2026-12-04"^^xsd:date ;
+
+    dcterms:license
+        <https://creativecommons.org/publicdomain/zero/1.0/> ;
+
+    dcterms:subject
+        <http://dbpedia.org/resource/Computer_science> ,
+        <http://dbpedia.org/resource/Knowledge_graph> ,
+        <http://dbpedia.org/resource/Resource_Description_Framework> ;
+
+    void:feature
+        <http://www.w3.org/ns/formats/Turtle> ,
+        <http://www.w3.org/ns/formats/N-Triples> ;
+
+    void:triples "7157094"^^xsd:integer ;
+
+
+# ==================================================
+# Vocabularies used in the dataset
+# ==================================================
+
+    void:vocabulary
+        <http://xmlns.com/foaf/0.1/> ,
+        <http://www.w3.org/2001/XMLSchema#> ,
+        <http://www.w3.org/1999/02/22-rdf-syntax-ns#> ,
+        <http://www.w3.org/2000/01/rdf-schema#> ,
+        <http://purl.org/dc/terms/> ,
+        <https://semrepo.org/ontology/v2#> ,
+        <http://dbpedia.org/property/> ,
+        <https://linkedpaperswithcode.com/property/> ;
+
+
+# ==================================================
+# RDF properties used in the dataset
+# ==================================================
+
+    void:property
+        semrepo:hasIssue ,
+        semrepo:belongsToRepository ,
+        semrepo:issueAuthor ,
+        semrepo:linkSource ,
+        semrepo:hasExternalLink ,
+        semrepo:collectionStatus ,
+        semrepo:resultedInRepository ,
+        semrepo:contributionToSnapshot ,
+        semrepo:contributor ,
+        dcterms:creator ,
+        semrepo:programmingLanguage ,
+        semrepo:languageUsageIn ,
+        dbpedia:area ,
+        lpwc:hasTask ,
+        semrepo:hasTopic ,
+        semrepo:resolutionStatus ,
+        semrepo:resolvedRepository ,
+        semrepo:ownerAccount ,
+        semrepo:snapshotOf ,
+        semrepo:hasSnapshot ,
+        semrepo:primaryLanguage ,
+        semrepo:hasLicense ;
+
+
+# ==================================================
+# Resource-linking predicates
+# ==================================================
+
+    void:linkPredicate
+        semrepo:hasIssue ,
+        semrepo:belongsToRepository ,
+        semrepo:issueAuthor ,
+        semrepo:linkSource ,
+        semrepo:hasExternalLink ,
+        semrepo:resultedInRepository ,
+        semrepo:contributionToSnapshot ,
+        semrepo:contributor ,
+        dcterms:creator ,
+        semrepo:programmingLanguage ,
+        semrepo:languageUsageIn ,
+        lpwc:hasTask ,
+        semrepo:hasTopic ,
+        semrepo:resolvedRepository ,
+        semrepo:ownerAccount ,
+        semrepo:snapshotOf ,
+        semrepo:hasSnapshot ,
+        semrepo:primaryLanguage ,
+        semrepo:hasLicense .
+
+
+# ==================================================
+# Publisher
+# ==================================================
+
+:ScaDSAI_TUDresden
+    a foaf:Organization ;
+    foaf:name "ScaDS.AI, TU Dresden, Germany" ;
+    foaf:homepage <https://scads.ai/> .
+
+
+# ==================================================
+# Dataset creators
+# ==================================================
+
+:Yuni_Susanti
+    a foaf:Person ;
+    foaf:name "Yuni Susanti" ;
+    rdfs:label "Yuni Susanti" ;
+    foaf:mbox <mailto:yuni.susanti@fiz-karlsruhe.de> .
+
+:Goktug_Varan
+    a foaf:Person ;
+    foaf:name "Göktuğ Varan" ;
+    rdfs:label "Göktuğ Varan" ;
+    foaf:mbox <mailto:goektug.varan@mailbox.tu-dresden.de> .
+
+:Michael_Faerber
+    a foaf:Person ;
+    foaf:name "Michael Färber" ;
+    rdfs:label "Michael Färber" ;
+    foaf:homepage <https://faerber-lab.github.io/> ;
+    foaf:mbox <mailto:michael.faerber@tu-dresden.de> .
+
