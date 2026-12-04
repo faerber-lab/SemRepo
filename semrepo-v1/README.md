@@ -1,4 +1,4 @@
-# SemRepo
+# SemRepo (V1)
 
 ## Overview
 [**SemRepo**](https://semrepo.org/) is a large-scale RDF knowledge graph of GitHub repositories linked to scientific research. SemRepo captures fine-grained repository-level metadata (e.g., _contributors, issues, dependencies, programming languages_) and interlinks this information with external scholarly knowledge graphs: repositories are connected to publications in [LPWC](https://linkedpaperswithcode.com/), repository authors are linked to their profiles in [SemOpenAlex](https://semopenalex.org/), and research artifacts (e.g., _datasets, experiments_) are linked via [MLSea KG](https://dtai-kg.github.io/MLSea-KGC/). SemRepo provides an important infrastructure for large-scale analysis of software within the broader scientific research ecosystem.
@@ -31,7 +31,7 @@
 Following Linked Open Data and FAIR best practices, SemRepo provides machine-readable ontology and dataset metadata descriptions:
 
 - [SemRepo Ontology (OWL)](./ontologies/semrepo-v2.ttl)
-- [DCAT + VoID + PROV-O Description](./data/semrepov2-dcat-void-prov.ttl) — A DCAT + VoID dataset metadata file with PROV-O provenance and full ETL pipeline documentation
+- [DCAT + VoID + PROV-O Description](./ontologies) — A DCAT + VoID dataset metadata description
 
 ![Knowledge Graph Schema](https://raw.githubusercontent.com/faerber-lab/SemRepo/main/assets/kg-schema.png)
 
@@ -61,9 +61,7 @@ To explore the knowledge graph and query the data using SPARQL, the RDF data nee
 
 ### Data Validation
 
-_to be updated._ To validate the syntactistructural consistency of the knowledge graph, run the queries here: [src/evaluation/](./src/evaluation/). These checks targeted various aspects of structural consistency, such as missing required properties, invalid or unexpected datatypes, and inconsistent class assignments. 
-
-Additionally, the coverage and validity was evaluated using [N] competency questions (CQs) defined by expert to assess the graph's core retrieval and relational capabilities. For each CQ, a SPARQL query was executed, and the results were manually compared with the expected answers. See the CQs and their SPARQL queries here: [cqs-queries](./cqs-queries)
+To validate the structural consistency of the knowledge graph, run the queries here: [src/evaluation/](./src/evaluation/). These checks targeted various aspects of structural consistency, such as missing required properties, invalid or unexpected datatypes, and inconsistent class assignments. 
 
 ## Query and Usage Examples
 
@@ -73,14 +71,10 @@ We provide SPARQL query examples for exploring the knowledge graph; refer to [cq
 
 - `/assets` — figures and other materials
 - `/cqs-queries` — competency questions and query examples
-- `/ontologies` — Ontology and machine-readable data description files 
-- `/src-v1` — Source code for previous version of SemRepo
-- sample-data
-- `/src` — Complete implementation source code and documentation
-- `/assets` — figures and other materials
+- `/ontologies` — ontology and machine-readable data description files 
+- `/src` — implementation source code
 - `/usecase-examples` — figures and other materials
-- `/virtuoso` – Docker settings for the Virtuoso triple store.
-- requirements.txt
+- `README.md`
 
 ## License
 
@@ -88,7 +82,7 @@ We provide SPARQL query examples for exploring the knowledge graph; refer to [cq
 - **Ontology**: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
 - **Source Code**: [MIT License](https://opensource.org/licenses/MIT)
 
-SemRepo-V2 is released under the CC0 license to maximize reuse and interoperability; users are nevertheless encouraged to cite the associated publication and dataset, see [Citation](#citation)).
+SemRepo is released under the CC0 license to maximize reuse and interoperability; users are nevertheless encouraged to cite the associated publication and dataset, see [Citation](#citation)).
 
 ## FAIR, Sustainability, and Ethical Compliance
 
@@ -100,7 +94,17 @@ See details: [Open Science & Compliance Overview](https://semrepo.org/index.php/
 
 ## Citation
 
-_to be added_
+```
+@misc{semrepov1,
+      title={SemRepo: A Knowledge Graph for Research Software and Its Scholarly Ecosystem}, 
+      author={Abdul Rafay and Yuni Susanti and David Lamprecht and Michael Färber},
+      year={2026},
+      eprint={2605.13310},
+      archivePrefix={arXiv},
+      primaryClass={cs.DL},
+      url={https://arxiv.org/abs/2605.13310}, 
+}
+```
 
 ## Maintenance
 
