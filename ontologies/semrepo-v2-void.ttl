@@ -50,7 +50,7 @@
         <http://www.w3.org/ns/formats/Turtle> ,
         <http://www.w3.org/ns/formats/N-Triples> ;
 
-    void:triples "7157094"^^xsd:integer ;
+    void:triples "71570940"^^xsd:integer ;
 
 
 # ==================================================

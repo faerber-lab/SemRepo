@@ -11,10 +11,10 @@
 <https://semrepo.org/ontology/v2#> rdf:type owl:Ontology ;
     dcterms:title "SemRepo Ontology"@en ;
     dcterms:description "Ontology for the SemRepo knowledge graph: GitHub repositories, their dated snapshots, accounts, contributions, languages, licenses, topics, issues/pull requests, and evidence-based links to scholarly knowledge graphs."@en ;
-    owl:versionInfo "2.1.0" ;
-    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-10-20" ;
-    rdfs:label "SemRepo Ontology v2.1"@en .
+    owl:versionInfo "2.0.0" ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dcterms:modified "2026-12-04" ;
+    rdfs:label "SemRepo Ontology v2.0"@en .
 
 #################################################################
 #    Object Properties
@@ -583,7 +583,7 @@
 
 
 #################################################################
-#    v2.1 additions: new classes
+#    new classes
 #################################################################
 
 :License rdf:type owl:Class ;
@@ -595,7 +595,7 @@
     rdfs:comment "A GitHub topic (tag) assigned to a repository by its maintainers, e.g. 'machine-learning'."@en .
 
 #################################################################
-#    v2.1 additions: new object properties
+#    new object properties
 #################################################################
 
 :hasLicense rdf:type owl:ObjectProperty , owl:FunctionalProperty ;
@@ -635,7 +635,7 @@
     rdfs:comment "The GitHub account that opened the issue or pull request."@en .
 
 #################################################################
-#    v2.1 additions: new data properties
+#    new data properties
 #################################################################
 
 # --- Repository: temporal ---
@@ -779,7 +779,7 @@
     rdfs:label "pull request merged at"@en ; rdfs:comment "Time the pull request was merged; absent if not merged."@en .
 
 #################################################################
-#    v2.1 additions: labels and comments for existing terms
+#    labels and comments for existing terms
 #################################################################
 
 :GitHubUser rdfs:label "GitHub User"@en ; rdfs:comment "A GitHub account of type User (typically a human)."@en .

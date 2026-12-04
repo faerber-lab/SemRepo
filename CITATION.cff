@@ -1,6 +1,6 @@
-cff-version: 2.0.0
+cff-version: 1.2.0
 message: "If you use SemRepo, please cite the dataset and the associated publication."
-title: "SemRepo-V2: Redesigning the Semantic Foundation of Knowledge Graph for Research Software and and Its Scholarly Ecosystem"
+title: "SemRepo-V2: Redesigning the Semantic Foundation of Knowledge Graph for Research Software and Its Scholarly Ecosystem"
 authors:
   - family-names: "Varan"
     given-names: "Göktuğ"
@@ -16,12 +16,12 @@ identifiers:
     value: "10.5281/zenodo.20084784"
 preferred-citation:
   type: article
-  title: "SemRepo-V2: Redesigning the Semantic Foundation of Knowledge Graph for Research Software and and Its Scholarly Ecosystem"
+  title: "SemRepo-V2: Redesigning the Semantic Foundation of Knowledge Graph for Research Software and Its Scholarly Ecosystem"
   authors:
-    - family-names: "Varan"
-      given-names: "Göktuğ"
     - family-names: "Susanti"
       given-names: "Yuni"
+    - family-names: "Varan"
+      given-names: "Göktuğ"
     - family-names: "Färber"
       given-names: "Michael"
   year: 2026
