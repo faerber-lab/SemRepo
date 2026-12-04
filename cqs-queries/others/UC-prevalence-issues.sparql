@@ -1,5 +1,8 @@
-PREFIX sr: <https://semrepo.org/ontology/v2#>
+# Prevalent development issues in research repositories. This exploration
+# examines issue labels (e.g., bug, enhancement, and question) together with their
+# open/closed status to characterize maintenance and development priorities
 
+PREFIX sr: <https://semrepo.org/ontology/v2#>
 SELECT
     ?label
     (COUNT(DISTINCT ?issue) AS ?totalIssues)
