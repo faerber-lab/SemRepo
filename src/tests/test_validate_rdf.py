@@ -9,7 +9,7 @@ import pytest
 from semrepo.generate_rdf import generate_rdf
 from semrepo.validate_rdf import validate_generated_rdf
 
-ONTOLOGY_PATH = Path("ontologies/semrepo-v2.ttl")
+ONTOLOGY_PATH = Path("ontologies/semrepo-v2-ontology.ttl")
 SHAPES_PATH = Path("ontologies/semrepo-v2-shapes.ttl")
 
 pytestmark = pytest.mark.skipif(

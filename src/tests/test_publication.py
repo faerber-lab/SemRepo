@@ -139,7 +139,7 @@ def test_rdf_adds_semopenalex_work_links_evidence_and_paper_metadata(tmp_path):
     assert counts["lpwc_paper_metadata"] == 1
 
     root = Path(__file__).resolve().parents[2]
-    ok, report = validate_generated_rdf(sorted(out.glob("*.ttl")), root / "ontologies/semrepo-v2.ttl",
+    ok, report = validate_generated_rdf(sorted(out.glob("*.ttl")), root / "ontologies/semrepo-v2-ontology.ttl",
                                         root / "ontologies/semrepo-v2-shapes.ttl")
     assert ok, report
 
@@ -184,7 +184,7 @@ def test_evidence_flags_from_two_lpwc_repositories_are_merged(tmp_path):
     assert [o.toPython() for o in g.objects(link, SR.repositoryMentionsPaper)] == [False]
 
     root = Path(__file__).resolve().parents[2]
-    ok, report = validate_generated_rdf(sorted(out.glob("*.ttl")), root / "ontologies/semrepo-v2.ttl",
+    ok, report = validate_generated_rdf(sorted(out.glob("*.ttl")), root / "ontologies/semrepo-v2-ontology.ttl",
                                         root / "ontologies/semrepo-v2-shapes.ttl")
     assert ok, report
 
@@ -224,7 +224,7 @@ def test_every_published_collection_validates_on_its_own(tmp_path):
     for col in ("a", "b"):
         out = tmp_path / "rdf" / col
         generate_rdf(publish / col, out)
-        ok, report = validate_generated_rdf(sorted(out.glob("*.ttl")), root / "ontologies/semrepo-v2.ttl",
+        ok, report = validate_generated_rdf(sorted(out.glob("*.ttl")), root / "ontologies/semrepo-v2-ontology.ttl",
                                             root / "ontologies/semrepo-v2-shapes.ttl")
         assert ok, f"{col}: {report}"
 
@@ -246,7 +246,7 @@ def test_issue_author_of_unknown_account_type_validates(tmp_path):
     assert set(g.objects(author, RDF.type)) == {SR.GitHubAccount}
 
     root = Path(__file__).resolve().parents[2]
-    ok, report = validate_generated_rdf(sorted(out.glob("*.ttl")), root / "ontologies/semrepo-v2.ttl",
+    ok, report = validate_generated_rdf(sorted(out.glob("*.ttl")), root / "ontologies/semrepo-v2-ontology.ttl",
                                         root / "ontologies/semrepo-v2-shapes.ttl")
     assert ok, report
 

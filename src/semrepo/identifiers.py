@@ -1,6 +1,6 @@
 """
 WP5.1 -- Stable, deterministic SemRepo v2 URIs for every entity type in the
-ontology (ontologies/semrepo-v2.ttl).
+ontology (ontologies/semrepo-v2-ontology.ttl).
 
 Core rule, non-negotiable: the same source entity must always produce the
 same URI. Reruns, resumed pipelines (WP4.7's checkpoint/resume), and

@@ -1,7 +1,7 @@
 """
 Typed intermediate data models for the SemRepo v2 pipeline.
 
-These mirror the ontology patterns defined in ontologies/semrepo-v2.ttl and
+These mirror the ontology patterns defined in ontologies/semrepo-v2-ontology.ttl and
 validated by ontologies/semrepo-v2-shapes.ttl (see docs/wp3-* notes). Field
 names deliberately match the ontology property names 1:1 so the eventual
 RDF generation step (WP5) is a direct, unambiguous mapping rather than a

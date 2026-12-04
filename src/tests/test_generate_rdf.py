@@ -299,7 +299,7 @@ def test_v21_output_conforms_to_shapes(tmp_path):
 
     conforms, report = validate_generated_rdf(
         sorted(output_dir.glob("*.ttl")),
-        root / "ontologies" / "semrepo-v2.ttl",
+        root / "ontologies" / "semrepo-v2-ontology.ttl",
         root / "ontologies" / "semrepo-v2-shapes.ttl",
     )
     assert conforms, report

@@ -1,7 +1,7 @@
 """
 WP4.4 -- Resolve a normalized candidate URL to a canonical GitHub
 repository, classifying the outcome using the same ResolutionStatus
-vocabulary defined in the v2 ontology (ontologies/semrepo-v2.ttl) and
+vocabulary defined in the v2 ontology (ontologies/semrepo-v2-ontology.ttl) and
 enforced by its SHACL shapes (sh:in on :resolutionStatus, 7 closed values).
 
 Known limitation, documented rather than silently assumed: GitHub's API

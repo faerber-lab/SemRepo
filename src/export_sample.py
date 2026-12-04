@@ -186,7 +186,7 @@ def export(publish_root: Path, out_root: Path) -> list[dict]:
         counts = generate_rdf(jsonl, folder / "rdf")
         from semrepo.validate_rdf import validate_generated_rdf
         conforms, text = validate_generated_rdf(sorted((folder / "rdf").glob("*.ttl")),
-                                                ROOT / "ontologies/semrepo-v2.ttl",
+                                                ROOT / "ontologies/semrepo-v2-ontology.ttl",
                                                 ROOT / "ontologies/semrepo-v2-shapes.ttl")
         if not conforms:
             (folder / "shacl-report.txt").write_text(text)

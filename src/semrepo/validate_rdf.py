@@ -50,7 +50,7 @@ if __name__ == "__main__":
     import sys
 
     rdf_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("data/rdf")
-    ontology_path = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("ontologies/semrepo-v2.ttl")
+    ontology_path = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("ontologies/semrepo-v2-ontology.ttl")
     shapes_path = Path(sys.argv[3]) if len(sys.argv) > 3 else Path("ontologies/semrepo-v2-shapes.ttl")
 
     rdf_files = sorted(rdf_dir.glob("*.ttl"))

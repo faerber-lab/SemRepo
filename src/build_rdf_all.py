@@ -31,7 +31,7 @@ def build_collection(col: Path, out: Path, validate: bool) -> dict:
     if validate:
         from semrepo.validate_rdf import validate_generated_rdf
         started = time.monotonic()
-        conforms, text = validate_generated_rdf(sorted(out.glob("*.ttl")), ROOT / "ontologies/semrepo-v2.ttl",
+        conforms, text = validate_generated_rdf(sorted(out.glob("*.ttl")), ROOT / "ontologies/semrepo-v2-ontology.ttl",
                                                 ROOT / "ontologies/semrepo-v2-shapes.ttl")
         entry["validation_seconds"] = round(time.monotonic() - started, 1)
         entry["shacl_conforms"] = conforms

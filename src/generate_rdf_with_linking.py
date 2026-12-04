@@ -1,7 +1,7 @@
 """
 WP5.2 -- Generate RDF from the normalized JSONL records produced by
 WP4.6/pipeline.py, using identifiers.py's deterministic URIs and the
-classes/properties defined in ontologies/semrepo-v2.ttl.
+classes/properties defined in ontologies/semrepo-v2-ontology.ttl.
 
 Account typing: GitHub returns a 'type' field (User / Organization / Bot)
 for repository owners, contributors and issue authors; it is mapped to
