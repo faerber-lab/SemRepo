@@ -6,6 +6,6 @@ The complete set of 50 CQs along with their corresponding SPARQL queries and exe
 
 ## Contents
 - [competency_questions_v2.json](competency_questions_v2.json): structured CQ metadata.
-- [sparql/CQ-XX.sparql](./sparql): SPARQL query examples to execute the CQ along with their executed output examples.
-- [federated/FQ-XX.sparql](./federated): SPARQL query examples (federated) to execute the CQ along with their executed output examples.
+- [sparql/CQ-XX.sparql](./sparql): 48 SPARQL queries to execute the CQ01-48, along with their executed output examples.
+- [federated/FQ-XX.sparql](./federated): 2 SPARQL queries for CQ49-50 plus examples of other federated queries, along with their executed output examples.
 - [cqs.py](cqs.py): script to analyze the CQ statistics.
