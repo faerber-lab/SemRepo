@@ -30,7 +30,7 @@
 
 Following Linked Open Data and FAIR best practices, SemRepo provides machine-readable ontology and dataset metadata descriptions:
 
-- [SemRepo Ontology (OWL)](./ontologies/semrepo-v2.ttl)
+- [SemRepo Ontology (OWL)](./ontologies/semrepo-v2-ontology.ttl)
 - [DCAT + VoID + PROV-O Description](./ontologies) — A DCAT + VoID + PROV-O dataset metadata file
 
 _figure to be updated_
