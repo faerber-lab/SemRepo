@@ -1,0 +1,116 @@
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix semrepo: <https://semrepo.org/ontology/v2#> .
+
+# ==================================================
+# SemRepo-V2 Dataset Provenance
+# ==================================================
+
+<https://semrepo.org/>
+    a prov:Entity ;
+    dcterms:title "SemRepo-V2 Knowledge Graph"@en ;
+
+    prov:wasGeneratedBy
+        <https://semrepo.org/provenance/activity/generation-v2> ;
+
+    prov:wasAttributedTo
+        <https://semrepo.org/provenance/agent/michael-faerber> ,
+        <https://semrepo.org/provenance/agent/goektug-varan> ,
+        <https://semrepo.org/provenance/agent/yuni-susanti> ;
+
+    prov:wasDerivedFrom
+        <https://doi.org/10.5281/zenodo.15399467> .
+
+
+# ==================================================
+# Dataset creators
+# ==================================================
+
+<https://semrepo.org/provenance/agent/michael-faerber>
+    a prov:Person , foaf:Person ;
+    foaf:name "Michael Färber" .
+
+<https://semrepo.org/provenance/agent/goektug-varan>
+    a prov:Person , foaf:Person ;
+    foaf:name "Göktuğ Varan" .
+
+<https://semrepo.org/provenance/agent/yuni-susanti>
+    a prov:Person , foaf:Person ;
+    foaf:name "Yuni Susanti" .
+
+
+# ==================================================
+# Publisher organization
+# ==================================================
+
+<https://semrepo.org/provenance/agent/scadsai>
+    a prov:Organization , foaf:Organization ;
+    foaf:name "ScaDS.AI, TU Dresden, Germany" ;
+    foaf:homepage <https://scads.ai/> .
+
+
+# ==================================================
+# SemRepo-V1
+# ==================================================
+
+<https://doi.org/10.5281/zenodo.15399467>
+    a prov:Entity ;
+    dcterms:title "SemRepo Knowledge Graph V1"@en .
+
+
+# ==================================================
+# SemRepo-V2 generation activity
+# ==================================================
+
+<https://semrepo.org/provenance/activity/generation-v2>
+    a prov:Activity ;
+    dcterms:title "Generation of SemRepo-V2"@en ;
+
+    prov:used
+        <https://doi.org/10.5281/zenodo.15399467> ;
+
+    prov:wasAssociatedWith
+        <https://semrepo.org/provenance/agent/michael-faerber> ,
+        <https://semrepo.org/provenance/agent/goektug-varan> ,
+        <https://semrepo.org/provenance/agent/yuni-susanti> ,
+        <https://semrepo.org/provenance/agent/scadsai> ;
+
+    prov:endedAtTime
+        "2026-11-30T00:00:00Z"^^xsd:dateTime .
+
+
+# ==================================================
+# SemRepo-V2 ontology
+# ==================================================
+
+<https://semrepo.org/ontology/v2>
+    a prov:Entity ;
+    dcterms:title "SemRepo-V2 Ontology"@en ;
+
+    prov:wasGeneratedBy
+        <https://semrepo.org/provenance/activity/ontology-development-v2> .
+
+
+<https://semrepo.org/provenance/activity/ontology-development-v2>
+    a prov:Activity ;
+    dcterms:title "Development of SemRepo-V2 Ontology"@en ;
+
+    prov:wasAssociatedWith
+        <https://semrepo.org/provenance/agent/michael-faerber> ,
+        <https://semrepo.org/provenance/agent/goektug-varan> ,
+        <https://semrepo.org/provenance/agent/yuni-susanti> .
+
+
+# ==================================================
+# RDF distributions
+# ==================================================
+
+<https://doi.org/10.5281/zenodo.XXX>
+    a prov:Entity ;
+    dcterms:title "SemRepo-V2 RDF Dump"@en ;
+    prov:specializationOf <https://semrepo.org/> ;
+
+    prov:wasGeneratedBy
+        <https://semrepo.org/provenance/activity/generation-v2> .
