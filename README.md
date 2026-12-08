@@ -21,8 +21,8 @@
 - [Query and Usage Examples](#query-and-usage-examples)
 - [Repository Structure](#repository-structure)
 - [License](#license)
-- [FAIR, Sustainability, and Ethical Compliance](#fair-sustainability-and-ethical-compliance)
 - [Citation](#citation)
+- [FAIR, Sustainability, and Ethical Compliance](#fair-sustainability-and-ethical-compliance)
 - [Maintenance](#maintenance)
 
 ---
@@ -103,7 +103,11 @@ We provide SPARQL query examples, including federated queries, for exploring Sem
 - **Ontology**: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
 - **Source Code**: [MIT License](https://opensource.org/licenses/MIT)
 
-SemRepo-V2 is released under the CC0 license to maximize reuse and interoperability; users are nevertheless encouraged to cite the associated publication and dataset, see [Citation](#citation)).
+SemRepo-V2 is released under the CC0 license to maximize reuse and interoperability; users are nevertheless encouraged to cite the associated publication and dataset, see [Citation](#citation).
+
+## Citation
+
+_to be added upon acceptance_
 
 ## FAIR, Sustainability, and Ethical Compliance
 
@@ -112,10 +116,6 @@ SemRepo-V2 follows the FAIR data principles to support long-term usability, repr
 SemRepo provides versioned releases with periodic updates (annually or semi-annualy), accompanied by dissemination of each release via Github and website. SemRepo is constructed exclusively from publicly available software and scholarly metadata. We acknowledge that inherited biases and coverage limitations from upstream sources (e.g., GitHub and linked scholarly knowledge graphs) may affect representation across research communities and regions.
 
 See details: [Open Science & Compliance Overview](https://semrepo.org/index.php/open-science/)
-
-## Citation
-
-_to be added_
 
 ## Maintenance
 
