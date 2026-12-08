@@ -5,11 +5,11 @@
 ## Overview
 [**SemRepo**](https://semrepo.org/) is a large-scale RDF knowledge graph of GitHub repositories linked to scientific research. SemRepo captures fine-grained repository-level metadata (e.g., _contributors, issues, programming languages_) and interlinks this information with external scholarly knowledge graphs: repositories are connected to publications in [LPWC](https://linkedpaperswithcode.com/), authors are linked to their profiles in [SemOpenAlex](https://semopenalex.org/), and research artifacts (e.g., _datasets, experiments_) are linked via [MLSea KG](https://dtai-kg.github.io/MLSea-KGC/). SemRepo provides an open semantic infrastructure for large-scale analysis of software within the broader scientific research ecosystem.
 
-1. **Data Access**: RDF data dumps are available via Zenodo [DOI:10.5281/zenodo.15399467](https://doi.org/10.5281/zenodo.15399467) and are periodically updated (see [Maintenance](#maintenance)).
+1. **Data**: RDF data dumps are available via Zenodo [DOI:10.5281/zenodo.15399467](https://doi.org/10.5281/zenodo.15399467) and are periodically updated (see [Maintenance](#maintenance)).
 
-2. **Query Services**: SemRepo is hosted in a public triple store with a SPARQL endpoint: [https://semrepo.org/sparql](https://semrepo.org/sparql). _Please note that the endpoint is currently under maintenance and may not return the latest data._
+2. **Query Services**: SemRepo is hosted in a public triple store with a SPARQL endpoint: [https://semrepo.org/sparql](https://semrepo.org/sparql). **_Please note that the endpoint is currently under maintenance and may not return the latest data._**
 
-3. **Open-source Pipeline**: The complete source code for SemRepo construction is provided to support future extensions and customization. Please note that the construction pipeline is currently being reorganized to improve its structure and maintainability; for the latest update, refer to [semrepo-v2-dev](https://github.com/faerber-lab/SemRepo/tree/semrepo-v2-dev/) branch.
+3. **Open-source Pipeline**: The complete source code for SemRepo construction is provided to support future extensions and customization. **_Please note that the construction pipeline is currently being reorganized to improve its structure and maintainability; for the latest update, refer to [semrepo-v2-dev](https://github.com/faerber-lab/SemRepo/tree/semrepo-v2-dev/) branch._**
  
 🌐 Website: **[https://semrepo.org](https://semrepo.org/)**
 
