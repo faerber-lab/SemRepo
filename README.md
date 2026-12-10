@@ -1,7 +1,7 @@
 # SemRepo-V2
 
 ## Overview
-[**SemRepo**](https://semrepo.org/) is a large-scale RDF knowledge graph of GitHub repositories linked to scientific research. SemRepo captures fine-grained repository-level metadata (e.g., _contributors, issues, dependencies, programming languages_) and interlinks this information with external scholarly knowledge graphs: repositories are connected to publications in [LPWC](https://linkedpaperswithcode.com/), repository authors are linked to their profiles in [SemOpenAlex](https://semopenalex.org/), and research artifacts (e.g., _datasets, experiments_) are linked via [MLSea KG](https://dtai-kg.github.io/MLSea-KGC/). 
+[**SemRepo**](https://semrepo.org/) is a large-scale RDF knowledge graph of GitHub repositories linked to scientific research. SemRepo captures fine-grained repository-level metadata (e.g., _contributors, issues, programming languages_) and interlinks this information with external scholarly knowledge graphs: repositories are connected to publications in [LPWC](https://linkedpaperswithcode.com/) and [SemOpenAlex](https://semopenalex.org/), repository contributors are linked to their scholarly profiles in [SemOpenAlex](https://semopenalex.org/), and research artifacts (e.g., _datasets, experiments_, models) are linked via [MLSea KG](https://dtai-kg.github.io/MLSea-KGC/). 
 
 **SemRepo-V2** features a redesigned ontology schema that addresses key limitations of its predecessor: (i) persistent repository identities and time-stamped snapshots for tracking repository evolution, (ii) refined representations of contributors, development activities, and data collection provenance, and (iii) evidence-aware knowledge integration, explicitly representing connections to external scholarly resources together with the methods and evidence underpinning these links. We provide the following resources:
 
@@ -35,9 +35,9 @@ Following Linked Open Data and FAIR best practices, SemRepo provides machine-rea
 - [SemRepo-V2 Ontology](./ontologies/semrepo-v2-ontology.ttl)
 - [Metadata descriptions (DCAT, VoID, PROV-O)](./ontologies)
 
-_figure to be updated_
+_The figure is not an exhaustive representation of all object and properties in the ontology_.
 
-![Knowledge Graph Schema](./assets/semrepo-v2-full.png)
+![Knowledge Graph Schema](./assets/schemav2.png)
 
 ## Key Statistics
 
@@ -111,7 +111,7 @@ _to be added upon acceptance_
 
 ## FAIR, Sustainability, and Ethical Compliance
 
-SemRepo-V2 follows the FAIR data principles to support long-term usability, reproducibility, and integration within the scholarly data ecosystem. The dataset is publicly available via Zenodo, GitHub, and the project website through RDF dumps and a public SPARQL endpoint. Interoperability is ensured through open standards (RDF, OWL, SPARQL, VoID) and interlinking with external scholarly knowledge graphs, while reusability is supported through open licensing and the release of the full construction pipeline.
+SemRepo-V2 follows the FAIR data principles to support long-term usability of the resource. The dataset is publicly available via Zenodo, GitHub, and the project website through RDF dumps and a public SPARQL endpoint. Interoperability is ensured through open standards (e.g., RDF, OWL, SHACL, SPARQL, VoID, DCAT) and interlinking with external scholarly knowledge graphs, while reusability is supported through open licensing and the release of the full construction pipeline.
 
 SemRepo provides versioned releases with periodic updates (annually or semi-annualy), accompanied by dissemination of each release via Github and website. SemRepo is constructed exclusively from publicly available software and scholarly metadata. We acknowledge that inherited biases and coverage limitations from upstream sources (e.g., GitHub and linked scholarly knowledge graphs) may affect representation across research communities and regions.
 
