@@ -37,7 +37,7 @@ Following Linked Open Data and FAIR best practices, SemRepo provides machine-rea
 
 _The figure is not an exhaustive representation of all object and properties in the ontology_.
 
-![Knowledge Graph Schema](./assets/schemav2.png)
+![Knowledge Graph Schema](./assets/semrepov2.png)
 
 ## Key Statistics
 
