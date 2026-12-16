@@ -1,16 +1,19 @@
-# SemRepo
+# SemRepo-V2
 [![Award](https://img.shields.io/badge/Award-1st%20Place%20%F0%9F%8F%86-2da44e)](https://saxfdm.de/de/open-data-award-2026/)
-**UPDATE:** SemRepo won first place in the [SaxFDM Open Data Award 2026](https://saxfdm.de/de/open-data-award-2026/)! 🎉
+
+The first version of SemRepo ([v1.0.0](https://github.com/faerber-lab/SemRepo/tree/v1.0.0)) won first place in the [SaxFDM Open Data Award 2026](https://saxfdm.de/de/open-data-award-2026/). 🎉
 
 ## Overview
-[**SemRepo**](https://semrepo.org/) is a large-scale RDF knowledge graph of GitHub repositories linked to scientific research. SemRepo captures fine-grained repository-level metadata (e.g., _contributors, issues, programming languages_) and interlinks this information with external scholarly knowledge graphs: repositories are connected to publications in [LPWC](https://linkedpaperswithcode.com/), authors are linked to their profiles in [SemOpenAlex](https://semopenalex.org/), and research artifacts (e.g., _datasets, experiments_) are linked via [MLSea KG](https://dtai-kg.github.io/MLSea-KGC/). SemRepo provides an open semantic infrastructure for large-scale analysis of software within the broader scientific research ecosystem.
+[**SemRepo**](https://semrepo.org/) is a large-scale RDF knowledge graph of GitHub repositories linked to scientific research. SemRepo captures fine-grained repository-level metadata (e.g., _contributors, issues, programming languages_) and interlinks this information with external scholarly knowledge graphs: repositories are connected to publications in [LPWC](https://linkedpaperswithcode.com/) and [SemOpenAlex](https://semopenalex.org/), repository contributors are linked to their scholarly profiles in [SemOpenAlex](https://semopenalex.org/), and research artifacts (e.g., _datasets, experiments_, models) are linked via [MLSea KG](https://dtai-kg.github.io/MLSea-KGC/). 
 
-1. **Data**: RDF data dumps are available via Zenodo [DOI:10.5281/zenodo.15399467](https://doi.org/10.5281/zenodo.15399467) and are periodically updated (see [Maintenance](#maintenance)).
+**SemRepo-V2** features a redesigned ontology schema that addresses key limitations of its predecessor: (i) persistent repository identities and time-stamped snapshots for tracking repository evolution, (ii) refined representations of contributors, development activities, and data collection provenance, and (iii) evidence-aware knowledge integration, explicitly representing connections to external scholarly resources together with the methods and evidence underpinning these links. We provide the following resources:
 
-2. **Query Services**: SemRepo is hosted in a public triple store with a SPARQL endpoint: [https://semrepo.org/sparql](https://semrepo.org/sparql). **_Please note that the endpoint is currently under maintenance and may not return the latest data._**
+1. **Data Dumps**: RDF dumps available on Zenodo [DOI:10.5281/zenodo.15399467](https://doi.org/10.5281/zenodo.15399467), with periodic updates (see [Maintenance](#maintenance)).
 
-3. **Open-source Pipeline**: The complete source code for SemRepo construction is provided to support future extensions and customization. **_Please note that the construction pipeline is currently being reorganized to improve its structure and maintainability; for the latest update, refer to [semrepo-v2-dev](https://github.com/faerber-lab/SemRepo/tree/semrepo-v2-dev/) branch._**
- 
+2. **Query Services**: Public access to the SemRepo knowledge graph via a SPARQL endpoint: [https://semrepo.org/sparql](https://semrepo.org/sparql).
+
+3. **Open-source Pipeline**: Complete source code for SemRepo construction, including data harvesting, interlinking, and validation, supporting reproducibility and future extensions.
+
 🌐 Website: **[https://semrepo.org](https://semrepo.org/)**
 
 ## Contents
@@ -18,11 +21,11 @@
 - [Ontology and Metadata Descriptions](#ontology-and-metadata-descriptions)
 - [Key Statistics](#key-statistics)
 - [Construction and Validation Pipeline](#construction-and-validation-pipeline)
-- [Example Usage: CQs, Use Cases, Queries](#example-usage)
+- [Query and Usage Examples](#query-and-usage-examples)
 - [Repository Structure](#repository-structure)
 - [License](#license)
-- [FAIR, Sustainability, and Ethical Compliance](#fair-sustainability-and-ethical-compliance)
 - [Citation](#citation)
+- [FAIR, Sustainability, and Ethical Compliance](#fair-sustainability-and-ethical-compliance)
 - [Maintenance](#maintenance)
 
 ---
@@ -32,73 +35,69 @@
 
 Following Linked Open Data and FAIR best practices, SemRepo provides machine-readable ontology and dataset metadata descriptions:
 
-- [SemRepo Ontology (OWL)](./ontologies/SemRepo-ontology.owl)
-- [VoID Description](./ontologies/VoID.ttl) — dataset statistics, interlinks, and access points
-- [DCAT Metadata Description](./ontologies/SemRepo-DCAT.ttl) — dataset catalog and distribution metadata
+- [SemRepo-V2 Ontology](./ontologies/semrepo-v2-ontology.ttl)
+- [Metadata descriptions (DCAT, VoID, PROV-O)](./ontologies)
 
-![Knowledge Graph Schema](https://raw.githubusercontent.com/faerber-lab/SemRepo/main/assets/kg-schema.png)
+_The figure is not an exhaustive representation of all object and properties in the ontology_.
+
+![Knowledge Graph Schema](./assets/semrepov2.png)
 
 ## Key Statistics
-- **Repository**: 197,566  
-- **Issues**: 2,609,510  
-- **Organization**: 12,879  
-- **Package**: 95,505  
-- **Forked Repository**: 2,468,660  
-- **Person**: 2,916,508  
-- **Topic**: 272,378  
-- **Programming Language**: 387,284
-- **Linkage to LPWC**: 197,566
-- **Linkage to SemOpenAlex**: 11,867
-- **Linkage to MLSea**: 148,185.... (and more)
 
-_* as of April 2026, core classes only_
+The following statistics are reported as of November 2026.
+
+- **Repository**: 190,072
+- **Repository Snapshot**: 190,072*
+- **Issue**: 1,695,247
+  - **Pull Request**: 1,583,073
+- **External Link**: 1,031,952
+- **Collection Activity**: 587,532
+- **Contribution**: 507,372
+- **Language Usage**: 425,515
+- **Topic**: 50,230
+- **GitHub Account**: 706,389
+  - **GitHub Organisation**: 13,084
+- **Linkage to LPWC**: 581,372
+- **Linkage to MLSea**: 143,693
+- **Linkage to SemOpenAlex**: 306,887
+- **License**: 42
+- ..... (more)
+
+<!--
+- **Source Repository Link**: 198,311
+- **Programming Language**: 483
+- **GitHub Bot**: 176
+-->
+
+*_As the current dump contains only a single collection run, the number of instances of Repository and RepositorySnapshot is currently identical._
 
 ## Construction and Validation Pipeline
 
-### Installation
+See the detailed construction pipeline in [/src](./src).
 
-Clone the repository and install the required dependencies:
+### RDF Triple Store Setup (Virtuoso)
 
-```bash
-git clone https://github.com/faerber-lab/SemRepo.git
-cd SemRepo
-pip install -r requirements.txt
-```
-Ensure you are using Python 3.10 or higher. The pipeline then follows the following steps:
+To explore the knowledge graph and query the data using SPARQL, the RDF data needs to be loaded into an RDF triple store. After downloading the full RDF dumps, extract the archive and load the RDF data into an RDF triple store. We provide setup examples for loading the graph into [Openlink Virtuoso RDF triple store](https://virtuoso.openlinksw.com/), see the detailed setup in [virtuoso](./virtuoso).
 
-- **Repository and Metadata Harvesting**  
-  We collect repository data and metadata using dedicated [scripts](./src/crawling-gitHub-metadata). An overview of the crawled dataset is available in [JSON format](./assets/khuangaf_awesome-chart-understanding.json).  
-  To extract libraries and dependencies used in the code, we utilize [scripts](./src/extract-libraries-from-code) that clone each repository and parse source files to identify imported packages.
+### Data Validation
 
-- **RDF Knowledge Graph Construction and Linking**  
-  We construct the RDF knowledge graph and interlink it with external scholarly knowledge graphs using the provided [scripts](./src/making-repo-metadata-kg).
+SemRepo provides _SHACL shapes_ to validate RDF data against the ontology and enforce structural constraints, e.g., required properties, datatype restrictions, class consistency. The shapes are available: [semrepo-v2-shapes.ttl](./ontologies/semrepo-v2-shapes.ttl).
 
-- **RDF Knowledge Graph Validation**  
-  To validate the structural consistency of the knowledge graph, run the queries here: [missing properties checks](./assets/val-missingprop.sparql) and [datatypes checks](./assets/val-missingprop.sparql). These checks targeted various aspects of structural consistency, i.e., missing required properties, invalid or unexpected datatypes.
+Additionally, SemRepo-V2's coverage and validity were evaluated using 50 expert-defined competency questions (CQs). Each CQ was translated into a SPARQL query, and the results were manually validated. See the [competency questions and SPARQL queries](./cqs-queries).
 
-## Example Usage
+## Query and Usage Examples
 
-We demonstrate and evaluate the utility of SemRepo through the following:
-
-- **[Reproducibility and Sustainability Analysis Use Case](./usecase)**  
-  We conduct an empirical reproducibility auditing study on a sample of 20,000 repositories from SemRepo that are linked to scientific publications. All resources for this use case are available in the [`usecase`](./usecase) directory.
-
-- **[Competency Questions (CQs)](./CQs)**  
-  We formulate competency questions based on expert knowledge from researchers and software engineers working with scientific software ecosystems and scholarly analytics workflows.
-  
-- **[Additional SPARQL Query Examples](./CQs/example-sparql-queries.pdf)**  
-  A collection of additional SPARQL query examples.
+We provide SPARQL query examples, including federated queries, for exploring SemRepo-V2 and its connections to external KGs; refer to [cqs-queries](./cqs-queries).
 
 ## Repository Structure
 
-- `/CQs` — competency questions
-- `/assets` — figures and other assets
-- `/ontologies` — OWL ontology and VoID files
-- `/src` — source code
-  - `/crawling-gitHub-metadata` — github crawling 
-  - `/extract-libraries-from-code` — code dependencies and libraries harvesting
-  - `/making-repo-metadata-kg` — kg construction and interlinking
-- `/usecase` — SemRepo use cases i.e., reproducibility analysis
+- `/assets` — figures and other materials
+- `/cqs-queries` — competency questions and query examples
+- `/ontologies` — Ontology and machine-readable data description files 
+- `/sample-data` — SemRepo-V2 sample data dumps (.jsonl, .ttl)
+- `/semrepo-v1` — Previous version of SemRepo
+- `/src` — Complete implementation source code and documentation
+- `/virtuoso` – Docker settings for the Virtuoso triple store.
 - requirements.txt
 
 ## License
@@ -107,48 +106,23 @@ We demonstrate and evaluate the utility of SemRepo through the following:
 - **Ontology**: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
 - **Source Code**: [MIT License](https://opensource.org/licenses/MIT)
 
-SemRepo is released under the CC0 license to maximize reuse and interoperability; users are nevertheless encouraged to cite the associated publication and dataset, see [Citation](#citation)).
-
-## FAIR, Sustainability, and Ethical Compliance
-
-SemRepo follows the FAIR data principles to support long-term usability, reproducibility, and integration within the scholarly data ecosystem. The dataset is publicly available via Zenodo, GitHub, and the project website through RDF dumps and a public SPARQL endpoint. Interoperability is ensured through open standards (RDF, OWL, SPARQL, VoID) and interlinking with external scholarly knowledge graphs, while reusability is supported through open licensing and the release of the full construction pipeline.
-
-SemRepo provides versioned releases with periodic updates (approximately twice per year), accompanied by dissemination of each release via mailing list. SemRepo is constructed exclusively from publicly available software and scholarly metadata. We acknowledge that inherited biases and coverage limitations from upstream sources (e.g., GitHub and linked scholarly knowledge graphs) may affect representation across research communities and regions.
-
-See details: [Open Science & Compliance Overview](https://semrepo.org/index.php/open-science/)
+SemRepo-V2 is released under the CC0 license to maximize reuse and interoperability; users are nevertheless encouraged to cite the associated publication and dataset, see [Citation](#citation).
 
 ## Citation
 
-If you use SemRepo, please cite the paper (_currently the preprint version; will be updated upon acceptance_):
+_to be added upon acceptance_
 
-```bibtex
-@misc{semrepo,
-      title={SemRepo: A Knowledge Graph for Research Software and Its Scholarly Ecosystem}, 
-      author={Abdul Rafay and Yuni Susanti and David Lamprecht and Michael Färber},
-      year={2026},
-      eprint={2605.13310},
-      archivePrefix={arXiv},
-      primaryClass={cs.DL},
-      url={https://arxiv.org/abs/2605.13310}, 
-}
-```
+## FAIR, Sustainability, and Ethical Compliance
 
-and/or the dataset:
-```bibtex
-@dataset{semrepoData,
-  author= {Rafay, Abdul and Susanti, Yuni and Lamprecht, David and Färber, Michael},
-  title        = {SemRepo: A Knowledge Graph for Research Software and Its Scholarly Ecosystem},
-  month        = apr,
-  year         = 2026,
-  publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.20084784},
-  url          = {https://doi.org/10.5281/zenodo.20084784},
-}
-```
+SemRepo-V2 follows the FAIR data principles to support long-term usability of the resource. The dataset is publicly available via Zenodo, GitHub, and the project website through RDF dumps and a public SPARQL endpoint. Interoperability is ensured through open standards (e.g., RDF, OWL, SHACL, SPARQL, VoID, DCAT) and interlinking with external scholarly knowledge graphs, while reusability is supported through open licensing and the release of the full construction pipeline.
+
+SemRepo provides versioned releases with periodic updates (annually or semi-annualy), accompanied by dissemination of each release via Github and website. SemRepo is constructed exclusively from publicly available software and scholarly metadata. We acknowledge that inherited biases and coverage limitations from upstream sources (e.g., GitHub and linked scholarly knowledge graphs) may affect representation across research communities and regions.
+
+See details: [Open Science & Compliance Overview](https://semrepo.org/index.php/open-science/)
 
 ## Maintenance
 
-SemRepo follows a versioned release cycle with periodic updates (anually, subject on resource availability), with each release announced via project website and Github. 
+SemRepo-V2 follows a versioned release cycle with periodic updates (anually, subject on resource availability), with each release announced via project website and Github. 
 
 SemRepo is maintained by the [Faerber Lab Research Group](https://faerber-lab.github.io/) at ScaDS.AI, TU Dresden.  
 📧 Contact: [michael.faerber@tu-dresden.de](mailto:michael.faerber@tu-dresden.de)

@@ -1,0 +1,184 @@
+@prefix dcat:    <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix vcard:   <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+# ==================================================
+# SemRepo-V2 Dataset
+# ==================================================
+
+<https://semrepo.org/>
+    a dcat:Dataset ;
+
+    dcterms:title "SemRepo-V2 Knowledge Graph"@en ;
+
+    dcterms:description
+        "SemRepo-V2 is an RDF knowledge graph of GitHub repositories linked to scientific research, integrating repository metadata with scholarly knowledge graphs for large-scale analysis of software within the broader scientific research ecosystem. SemRepo-V2 offers a redesigned ontology and schema for a more expressive and comprehensive representation of software repositories within the scholarly ecosystem."@en ;
+
+    dcterms:creator
+        [
+            a foaf:Person ;
+            foaf:name "Michael Färber"
+        ] ,
+        [
+            a foaf:Person ;
+            foaf:name "Göktuğ Varan"
+        ] ,
+        [
+            a foaf:Person ;
+            foaf:name "Yuni Susanti"
+        ] ;
+
+    dcterms:publisher
+        [
+            a foaf:Organization ;
+            foaf:name "ScaDS.AI, TU Dresden, Germany" ;
+            foaf:homepage <https://scads.ai/>
+        ] ;
+
+    dcterms:issued "2026-12-04"^^xsd:date ;
+
+    dcterms:modified "2026-12-04"^^xsd:date ;
+
+    dcterms:language
+        <http://id.loc.gov/vocabulary/iso639-1/en> ;
+
+    dcterms:license
+        <https://creativecommons.org/publicdomain/zero/1.0/> ;
+
+    dcterms:identifier
+        <https://doi.org/10.5281/zenodo.15399467> ;
+
+    dcat:keyword
+        "software repository" ,
+        "research software" ,
+        "knowledge graph" ,
+        "RDF" ,
+        "GitHub repositories" ,
+        "scholarly metadata" ,
+        "research reproducibility" ,
+        "SemRepo-V2" ;
+
+    dcat:landingPage
+        <https://semrepo.org/> ;
+
+    dcat:contactPoint
+        [
+            a vcard:Kind ;
+            vcard:fn "Michael Färber" ;
+            vcard:hasEmail <mailto:michael.faerber@tu-dresden.de>
+        ] ;
+
+    # SPARQL endpoint
+    dcat:distribution
+        [
+            a dcat:Distribution ;
+            dcterms:title "SemRepo-V2 SPARQL Endpoint"@en ;
+            dcat:accessURL <https://semrepo.org/sparql> ;
+            dcterms:format
+                <https://www.iana.org/assignments/media-types/application/sparql-query>
+        ] ;
+
+    # RDF Dump v1 - Turtle
+    dcat:distribution
+        [
+            a dcat:Distribution ;
+            dcterms:title "SemRepo RDF Dump v1 (Turtle)"@en ;
+            dcterms:issued "2025-05-13"^^xsd:date ;
+            dcat:mediaType
+                <https://www.iana.org/assignments/media-types/text/turtle> ;
+            dcat:downloadURL <https://doi.org/10.5281/zenodo.15399468> ;
+            dcterms:license
+                <https://creativecommons.org/publicdomain/zero/1.0/> ;
+            owl:versionInfo "v1"
+        ] ;
+
+    # RDF Dump v1 - N-Triples
+    dcat:distribution
+        [
+            a dcat:Distribution ;
+            dcterms:title "SemRepo RDF Dump v1 (N-Triples)"@en ;
+            dcterms:issued "2025-05-13"^^xsd:date ;
+            dcat:mediaType
+                <https://www.iana.org/assignments/media-types/application/n-triples> ;
+            dcat:downloadURL <https://doi.org/10.5281/zenodo.15399468> ;
+            dcterms:license
+                <https://creativecommons.org/publicdomain/zero/1.0/> ;
+            owl:versionInfo "v1"
+        ] ;
+
+    # RDF Dump v2 - Turtle
+    dcat:distribution
+        [
+            a dcat:Distribution ;
+            dcterms:title "SemRepo-V1 RDF Dump (Turtle)"@en ;
+            dcterms:issued "2026-04-29"^^xsd:date ;
+            dcat:mediaType
+                <https://www.iana.org/assignments/media-types/text/turtle> ;
+            dcat:downloadURL <https://doi.org/10.5281/zenodo.20084784> ;
+            dcterms:license
+                <https://creativecommons.org/publicdomain/zero/1.0/> ;
+            owl:versionInfo "v2"
+        ] ;
+
+    # RDF Dump v2 - N-Triples
+    dcat:distribution
+        [
+            a dcat:Distribution ;
+            dcterms:title "SemRepo-V1 RDF Dump (N-Triples)"@en ;
+            dcterms:issued "2026-04-29"^^xsd:date ;
+            dcat:mediaType
+                <https://www.iana.org/assignments/media-types/application/n-triples> ;
+            dcat:downloadURL <https://doi.org/10.5281/zenodo.20084784> ;
+            dcterms:license
+                <https://creativecommons.org/publicdomain/zero/1.0/> ;
+            owl:versionInfo "v2"
+        ] ;
+
+    # Source code
+    dcat:distribution
+        [
+            a dcat:Distribution ;
+            dcterms:title "SemRepo Source Code Repository"@en ;
+            dcat:accessURL
+                <https://github.com/faerber-lab/SemRepo> ;
+            dcterms:license
+                <https://opensource.org/licenses/MIT>
+        ] ;
+
+    # Ontology
+    dcat:distribution
+        [
+            a dcat:Distribution ;
+            dcterms:title "SemRepo-V2 Ontology"@en ;
+            dcat:accessURL
+                <https://github.com/faerber-lab/SemRepo/blob/main/ontologies/semrepo-v2-ontology.ttl> ;
+            dcterms:license
+                <https://creativecommons.org/publicdomain/zero/1.0/>
+        ] ;
+
+    # VoID metadata
+    dcat:distribution
+        [
+            a dcat:Distribution ;
+            dcterms:title "SemRepo-V2 VoID Description"@en ;
+            dcat:accessURL
+                <https://github.com/faerber-lab/SemRepo/blob/main/ontologies/semrepo-v2-void.ttl>
+        ] ;
+
+    # Dataset topics
+    dcat:theme
+        <http://dbpedia.org/resource/Computer_science> ,
+        <http://dbpedia.org/resource/Knowledge_graph> ,
+        <http://dbpedia.org/resource/Resource_Description_Framework> ;
+
+    dcterms:subject
+        <http://dbpedia.org/resource/Computer_science> ,
+        <http://dbpedia.org/resource/Knowledge_graph> ,
+        <http://dbpedia.org/resource/Resource_Description_Framework> ;
+
+    dcterms:accrualPeriodicity
+        <http://purl.org/cld/freq/semiannual> .

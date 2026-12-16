@@ -1,0 +1,33 @@
+PREFIX sr:    <https://semrepo.org/ontology/v2#>
+PREFIX soa:   <https://semopenalex.org/ontology/>
+PREFIX fabio: <http://purl.org/spar/fabio/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+# "How often are the papers cited whose official implementation is a SemRepo
+#  repository, and how does this compare with the repository's popularity on GitHub?"
+# SemRepo -> SemOpenAlex (citation counts and publication years)
+SELECT ?repository ?stars ?forks ?work ?title ?year ?citations
+WHERE {
+  {
+    SELECT ?repository ?stars ?forks ?work WHERE {
+      ?repository a sr:Repository ;
+                  sr:hasSnapshot ?snapshot ;
+                  sr:hasExternalLink ?link .
+      ?snapshot sr:starsCount ?stars ;
+                sr:forksCount ?forks .
+      ?link sr:targetKnowledgeGraph ?kg ;
+            sr:linkRelationType ?relation ;
+            sr:linkTarget ?target .
+      FILTER (STR(?kg) = "SemOpenAlex" && STR(?relation) = "official implementation of")
+      BIND (IRI(STR(?target)) AS ?work)
+    }
+    ORDER BY DESC(?stars)
+    LIMIT 20
+  }
+  SERVICE <https://semopenalex.org/sparql> {
+    ?work dcterms:title ?title ;
+          soa:citedByCount ?citations .
+    OPTIONAL { ?work fabio:hasPublicationYear ?year . }
+  }
+}
+ORDER BY DESC(?citations)
