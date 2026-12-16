@@ -1,4 +1,7 @@
 # SemRepo-V2
+[![Award](https://img.shields.io/badge/Award-1st%20Place%20%F0%9F%8F%86-2da44e)](https://saxfdm.de/de/open-data-award-2026/)
+
+The first version of SemRepo ([v1.0.0](https://github.com/faerber-lab/SemRepo/tree/v1.0.0)) won first place in the [SaxFDM Open Data Award 2026](https://saxfdm.de/de/open-data-award-2026/). 🎉
 
 ## Overview
 [**SemRepo**](https://semrepo.org/) is a large-scale RDF knowledge graph of GitHub repositories linked to scientific research. SemRepo captures fine-grained repository-level metadata (e.g., _contributors, issues, programming languages_) and interlinks this information with external scholarly knowledge graphs: repositories are connected to publications in [LPWC](https://linkedpaperswithcode.com/) and [SemOpenAlex](https://semopenalex.org/), repository contributors are linked to their scholarly profiles in [SemOpenAlex](https://semopenalex.org/), and research artifacts (e.g., _datasets, experiments_, models) are linked via [MLSea KG](https://dtai-kg.github.io/MLSea-KGC/). 
