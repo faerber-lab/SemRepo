@@ -1,15 +1,15 @@
 # SemRepo
 [![Award](https://img.shields.io/badge/Award-1st%20Place%20%F0%9F%8F%86-2da44e)](https://saxfdm.de/de/open-data-award-2026/)
 
-SemRepo won first place in the [SaxFDM Open Data Award 2026](https://saxfdm.de/de/open-data-award-2026/). 🎉
+🏆 **Award:** SemRepo won **1st place in the [SaxFDM Open Data Award 2026](https://saxfdm.de/de/open-data-award-2026/)**! 🎉
 
-**UPDATE**: SemRepo has been updated; this description reflects the changes and features introduced in the latest version (**SemRepo-V2**). For previous version, see [v1.0.0](https://github.com/faerber-lab/SemRepo/tree/v1.0.0).
+> **📢 UPDATE (16.12.2026):** SemRepo has been updated to **SemRepo-V2**, introducing new features and improvements. This README reflects the latest version. For the previous version, see [SemRepo v1.0.0](https://github.com/faerber-lab/SemRepo/tree/v1.0.0).
 
 
 ## Overview
-[**SemRepo**](https://semrepo.org/) is a large-scale RDF knowledge graph of GitHub repositories linked to scientific research. SemRepo captures fine-grained repository-level metadata (e.g., _contributors, issues, programming languages_) and interlinks this information with external scholarly knowledge graphs: repositories are connected to publications in [LPWC](https://linkedpaperswithcode.com/) and [SemOpenAlex](https://semopenalex.org/), repository contributors are linked to their scholarly profiles in [SemOpenAlex](https://semopenalex.org/), and research artifacts (e.g., _datasets, experiments_, models) are linked via [MLSea KG](https://dtai-kg.github.io/MLSea-KGC/). 
+[**SemRepo**](https://semrepo.org/) is a large-scale RDF knowledge graph of GitHub repositories linked to scientific research. SemRepo captures fine-grained repository-level metadata (e.g., _contributors, issues, programming languages_) and interlinks this information with external scholarly knowledge graphs: repositories are connected to publications in [LPWC](https://linkedpaperswithcode.com/) and [SemOpenAlex](https://semopenalex.org/), repository contributors are linked to their scholarly profiles in [SemOpenAlex](https://semopenalex.org/), and research artifacts (e.g., _datasets, experiments_) are linked via [MLSea KG](https://dtai-kg.github.io/MLSea-KGC/). 
 
-**SemRepo-V2** features a redesigned ontology schema that addresses key limitations of its predecessor: (i) persistent repository identities and time-stamped snapshots for tracking repository evolution, (ii) refined representations of contributors, development activities, and data collection provenance, and (iii) evidence-aware knowledge integration, explicitly representing connections to external scholarly resources together with the methods and evidence underpinning these links. We provide the following resources:
+**SemRepo-V2** features a redesigned ontology schema and enriched knowledge graph that addresses several limitations of its predecessor: (i) persistent repository identities and time-stamped snapshots for tracking repository evolution, (ii) refined representations of contributor accounts, development and maintenance activities, and data collection processes, and (iii) evidence-aware scholarly linking, explicitly representing connections to external scholarly resources along with the methods and supporting evidence behind them. We provide the following resources:
 
 1. **Data Dumps**: RDF dumps available on Zenodo [DOI:10.5281/zenodo.15399467](https://doi.org/10.5281/zenodo.15399467), with periodic updates (see [Maintenance](#maintenance)).
 
