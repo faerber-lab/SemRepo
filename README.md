@@ -49,7 +49,7 @@ We provide the following resources:
 | **External link coverage** | 357,618 external links | 1,031,952 external links |
 | **Evaluation and validation** | Standard syntactic and structural validity checks. | Comprehensive validation covering syntax, SHACL-based structural constraints ([SHACL shapes](./ontologies/semrepo-v2-shapes.ttl)), and domain coverage through 50 competency questions ([CQs and SPARQL queries](./cqs-queries)). External-link accuracy and coverage are assessed separately. The construction pipeline is tested through 143 unit and integration tests, with documented issues and regression tests ([test documentation](src/docs)). |
 | **Deduplication** | URL-based deduplication | Improved deduplication: URL normalization+repository accessibility checks+cross-collection reconciliation; removing ~7,494 duplicate and/or failed repositories |
-| **Machine-readable resource metadata** | VoID for dataset description | Extends metadata with DCAT and PROV-O alongside VoID, improving dataset discovery and reuse, indexing, and provenance representation. |
+| **Dataset metadata** | VoID for dataset description | Extends metadata with DCAT and PROV-O alongside VoID, improving dataset discovery and reuse, indexing, and provenance representation. |
 
 ## Ontology and Metadata Descriptions
 
