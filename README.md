@@ -38,18 +38,18 @@ We provide the following resources:
 
 | Aspect | SemRepo-V1 | SemRepo-V2 |
 |---|---|---|
-| **Repository identity** | Repository identity and mutable metadata not distinguished | Separates persistent `Repository` entities from `RepositorySnapshot` entities with their mutable metadata (e.g., _stars_, _forks_, and _issues_ counts) and temporal information, enabling the analysis of repository evolution over time|
+| **Repository identity** | Repository identity and mutable metadata not distinguished | Separates persistent `Repository` entities from `RepositorySnapshot` entities with their mutable metadata (e.g., _stars_, _forks_, and _issues_ counts) and temporal information|
 | **Account representation** | Includes accounts unrelated to contributions (e.g., _watchers_, _stargazers_) | Focuses on contribution-related accounts and adopts GitHub's account hierarchy for consistent representation |
-| **Collection provenance** | Not modeled | Introduces `CollectionActivity` to record collection provenance and outcomes, and `SourceRepositoryLink` to track URL resolution and repository relocation. These provenance enabled the recovery of 13,384 (6.8%) repositories |
-| **Repository activities** | Issues only; pull requests are not explicitly represented | Refines `Issue` modeling and introduces `PullRequest`; detailed temporal information (e.g., _creation_, _closing_, _merging_ timestamps) are included |
+| **Collection provenance** | Not modeled | Introduces `CollectionActivity` to record collection provenance and outcomes, and `SourceRepositoryLink` to track URL resolution and repository relocation; these provenance enabled the recovery of 13,384 (6.8%) repositories |
+| **Repository activities** | _Issues_ only; _pull requests_ are not explicitly represented | Refines `Issue` modeling and introduces `PullRequest`; detailed temporal information (e.g., _creation_, _closing_, _merging_ timestamps) are included |
 | **Repository characteristics** | As repository attributes with limited structural differentiation | Dedicated classes, e.g., `ProgrammingLanguages`, `License`, `Topic`, `Contribution` |
-| **External link modeling** | Generic source–target links | Evidence-based scholarly linking: introduces `ExternalLink` entities along with the linking methods, relationship types, confidence scores, and supporting evidence and provenance |
-| **Author linking** | Strict exact-name matching | Combines exact-name, reverse-name, and fuzzy matching; with estimated precision 98.1% (human manual validation) |
-| **Publication linking** | Links publications to LPWC only | Extends publication linking to both LPWC and SemOpenAlex, enabling richer bibliographic analysis including citations and fine-grained topic analysis. Titles, publication dates, LPWC tasks, and task-derived research areas (covers 4,127 distinct tasks and 108,519 papers) are recorded |
+| **External link modeling** | Generic source–target links | Evidence-based scholarly linking: introduces `ExternalLink` entities along with linking methods, relationship types, confidence scores, and evidence indicators |
+| **Author linking** | Strict exact-name matching | Improved matching: exact-name, reverse-name, and _fuzzy_ matching, achieving estimated precision 98.1% through human manual validation |
+| **Publication linking** | Links publications to LPWC only | Extends publication linking to both LPWC and SemOpenAlex, enabling richer bibliographic analysis including citations and fine-grained topic analysis. Metadata (titles, publication dates, tasks, and research areas (covers 4,127 distinct tasks) are recorded |
 | **External link coverage** | 357,618 external links | 1,031,952 external links |
-| **Evaluation and validation** | Standard syntactic and structural validity checks | Comprehensive validation covering syntax, SHACL-based structural constraints ([SHACL shapes](./ontologies/semrepo-v2-shapes.ttl)), and domain coverage through 50 competency questions ([CQs and SPARQL queries](./cqs-queries)). External-link accuracy and coverage are assessed separately. The construction pipeline is tested through 143 unit and integration tests, with documented issues and regression tests ([test documentation](src/docs)) |
+| **Evaluation and validation** | Standard syntactic and structural validity | Comprehensive validation: Syntactic, SHACL-based structural constraints ([SHACL shapes](./ontologies/semrepo-v2-shapes.ttl)), and CQ-based domain coverage validation (50 CQs: [CQs and SPARQL queries](./cqs-queries)). External-link accuracy and coverage are evaluated separately. The construction pipeline is tested through 143 unit and integration tests, with documented issues and regression tests (see [test documentation](src/docs)) |
 | **Deduplication** | URL-based deduplication | Improved deduplication: URL normalization+repository accessibility checks+cross-collection reconciliation; removing ~7,494 duplicate and/or failed repositories |
-| **Dataset metadata** | VoID for dataset description | Extends metadata with DCAT and PROV-O alongside VoID, improving dataset discovery and reuse, indexing, and provenance representation |
+| **Dataset metadata** | VoID for dataset description | Extends metadata with DCAT and PROV-O alongside VoID |
 
 ## Ontology and Metadata Descriptions
 
