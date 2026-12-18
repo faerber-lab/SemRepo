@@ -44,7 +44,7 @@ We provide the following resources:
 | **Collection provenance** | not modeled | Introduces `CollectionActivity` to record collection provenance and outcomes, and `SourceRepositoryLink` to track URL resolution and repository relocation; enabled the recovery of 13,384 (6.8%) repositories |
 | **External link modeling** | Generic source–target links | Introduces `ExternalLink` entities with relationship types, provenance, confidence scores, and supporting evidence |
 | **External link coverage** | 357,618 external links | 1,031,952 external links |
-| **Author linking** | Strict exact-name matching | Combines exact-name, reverse-name, and fuzzy matching; with estimated precision 98.1% via manual validation |
+| **Author linking** | Strict exact-name matching | Combines exact-name, reverse-name, and fuzzy matching; with estimated precision 98.1% (human manual validation) |
 | **Publication linking** | Links publications to LPWC only | Extends publication linking to both LPWC and SemOpenAlex, enabling richer bibliographic analysis including citations and fine-grained topic analysis. Titles, publication dates, LPWC tasks, and task-derived research areas (covers 4,127 distinct tasks and 108,519 papers) are recorded |
 | **Contributions** | Less differentiated representation of accounts and contributions | Introduces a structured account hierarchy and explicit `Contribution` entities |
 | **Ontology specification** | Less comprehensive specification of schema constraints | Explicitly defines property domains, ranges, datatypes, and functional characteristics |
