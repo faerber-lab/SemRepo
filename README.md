@@ -10,7 +10,7 @@
 [**SemRepo**](https://semrepo.org/) is a large-scale RDF knowledge graph of GitHub repositories linked to scientific research. SemRepo captures fine-grained repository-level metadata (e.g., _contributors, issues, programming languages_) and interlinks this information with external scholarly knowledge graphs: repositories are connected to publications in [LPWC](https://linkedpaperswithcode.com/) and [SemOpenAlex](https://semopenalex.org/), repository contributors are linked to their scholarly profiles in [SemOpenAlex](https://semopenalex.org/), and research artifacts (e.g., _datasets, experiments_) are linked via [MLSea KG](https://dtai-kg.github.io/MLSea-KGC/). **SemRepo-V2** features a redesigned ontology schema and enriched knowledge graph that addresses several limitations of its predecessor; see the summary of [key differences](#semrepo-v1-vs-semrepo-v2-key-differences): 
 We provide the following resources:
 
-1. **Data Dumps**: RDF dumps available on Zenodo [DOI:10.5281/zenodo.15399467](https://doi.org/10.5281/zenodo.15399467), with periodic updates (see [Maintenance](#maintenance)). **Publication pending due to Zenodo service disruption**; we've contacted Zenodo and will update the DOI once service is restored.
+1. **Data Dumps**: RDF dumps available on Figshare ([DOI:10.6084/m9.figshare.35397364](https://doi.org/10.6084/m9.figshare.35397364)) and Zenodo [DOI:10.5281/zenodo.15399467](https://doi.org/10.5281/zenodo.15399467). **_Zenodo Publication pending due to service disruption_; _we've contacted Zenodo and will update the DOI once service is restored_. Periodic updates are planned, see [Maintenance](#maintenance)).
 
 2. **Query Services**: Public access to the SemRepo knowledge graph via a SPARQL endpoint: [https://semrepo.org/sparql](https://semrepo.org/sparql).
 
@@ -76,7 +76,6 @@ The following statistics are reported as of November 2026.
 - **Language Usage**: 425,515
 - **Topic**: 50,230
 - **GitHub Account**: 706,389
-  - **GitHub Organisation**: 13,084
 - **Linkage to LPWC**: 581,372
 - **Linkage to MLSea**: 143,693
 - **Linkage to SemOpenAlex**: 306,887
@@ -134,15 +133,13 @@ _to be added upon acceptance_
 
 ## FAIR, Sustainability, and Ethical Compliance
 
-SemRepo-V2 follows the FAIR data principles to support long-term usability of the resource. The dataset is publicly available via Zenodo, GitHub, and the project website through RDF dumps and a public SPARQL endpoint. Interoperability is ensured through open standards (e.g., RDF, OWL, SHACL, SPARQL, VoID, DCAT) and interlinking with external scholarly knowledge graphs, while reusability is supported through open licensing and the release of the full construction pipeline.
+SemRepo-V2 follows the FAIR data principles to support long-term usability of the resource. The dataset and its accompanying artefact are publicly available via Zenodo and Figshare, GitHub, and the project website through RDF dumps and public SPARQL endpoint. Interoperability is ensured through open standards (e.g., RDF, OWL, SHACL, SPARQL, VoID, DCAT) and interlinking with external scholarly knowledge graphs, while reusability is supported through open licensing and the release of the full construction pipeline. SemRepo provides versioned releases with periodic updates (annually or semi-annualy), accompanied by dissemination of each release via Github and website, see [Maintenance](#maintenance). 
 
-SemRepo provides versioned releases with periodic updates (annually or semi-annualy), accompanied by dissemination of each release via Github and website. SemRepo is constructed exclusively from publicly available software and scholarly metadata. We acknowledge that inherited biases and coverage limitations from upstream sources (e.g., GitHub and linked scholarly knowledge graphs) may affect representation across research communities and regions.
-
-See details: [Open Science & Compliance Overview](https://semrepo.org/index.php/open-science/)
+SemRepo is constructed exclusively from publicly available software and scholarly metadata. We acknowledge that inherited biases and coverage limitations from upstream sources (e.g., GitHub and linked scholarly knowledge graphs) may affect representation across research communities and regions. See details: [Open Science & Compliance Overview](https://semrepo.org/index.php/open-science/)
 
 ## Maintenance
 
-SemRepo-V2 follows a versioned release cycle with periodic updates (anually, subject on resource availability), with each release announced via project website and Github. 
+SemRepo-V2 follows a versioned release cycle with periodic updates (annually or semi-annually, subject to resource availability). We adopt a snapshot-based update strategy to ensure consistency across releases. Updates involve re-harvesting and reprocessing the existing collection to refresh metadata and external links, while collection expansion is planned approximately every 2–3 years. Both are subject to upstream data availability and infrastructure constraints. Each release will be announced on the project website and GitHub.
 
 SemRepo is maintained by the [Faerber Lab Research Group](https://faerber-lab.github.io/) at ScaDS.AI, TU Dresden.  
 📧 Contact: [michael.faerber@tu-dresden.de](mailto:michael.faerber@tu-dresden.de)
