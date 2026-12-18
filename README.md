@@ -3,13 +3,12 @@
 
 🏆 **Award:** SemRepo won **1st place in the [SaxFDM Open Data Award 2026](https://saxfdm.de/de/open-data-award-2026/)**! 🎉
 
-> **📢 UPDATE (16.12.2026):** SemRepo has been updated to **SemRepo-V2**, introducing new features and improvements. This README reflects the latest version. For the previous version, see [SemRepo v1.0.0](https://github.com/faerber-lab/SemRepo/tree/v1.0.0).
+> **📢 UPDATE (16.12.2026):** SemRepo has been updated to **SemRepo-V2**, see the summary of [key differences](#semrepo-v1-vs-semrepo-v2-key-differences). This README reflects the latest version. For the previous version, see [SemRepo v1.0.0](https://github.com/faerber-lab/SemRepo/tree/v1.0.0).
 
 
 ## Overview
-[**SemRepo**](https://semrepo.org/) is a large-scale RDF knowledge graph of GitHub repositories linked to scientific research. SemRepo captures fine-grained repository-level metadata (e.g., _contributors, issues, programming languages_) and interlinks this information with external scholarly knowledge graphs: repositories are connected to publications in [LPWC](https://linkedpaperswithcode.com/) and [SemOpenAlex](https://semopenalex.org/), repository contributors are linked to their scholarly profiles in [SemOpenAlex](https://semopenalex.org/), and research artifacts (e.g., _datasets, experiments_) are linked via [MLSea KG](https://dtai-kg.github.io/MLSea-KGC/). 
-
-**SemRepo-V2** features a redesigned ontology schema and enriched knowledge graph that addresses several limitations of its predecessor: (i) persistent repository identities and time-stamped snapshots for tracking repository evolution, (ii) refined representations of contributor accounts, development and maintenance activities, and data collection processes, and (iii) evidence-aware scholarly linking, explicitly representing connections to external scholarly resources along with the methods and supporting evidence behind them. We provide the following resources:
+[**SemRepo**](https://semrepo.org/) is a large-scale RDF knowledge graph of GitHub repositories linked to scientific research. SemRepo captures fine-grained repository-level metadata (e.g., _contributors, issues, programming languages_) and interlinks this information with external scholarly knowledge graphs: repositories are connected to publications in [LPWC](https://linkedpaperswithcode.com/) and [SemOpenAlex](https://semopenalex.org/), repository contributors are linked to their scholarly profiles in [SemOpenAlex](https://semopenalex.org/), and research artifacts (e.g., _datasets, experiments_) are linked via [MLSea KG](https://dtai-kg.github.io/MLSea-KGC/). **SemRepo-V2** features a redesigned ontology schema and enriched knowledge graph that addresses several limitations of its predecessor; see the summary of [key differences](#semrepo-v1-vs-semrepo-v2-key-differences): 
+We provide the following resources:
 
 1. **Data Dumps**: RDF dumps available on Zenodo [DOI:10.5281/zenodo.15399467](https://doi.org/10.5281/zenodo.15399467), with periodic updates (see [Maintenance](#maintenance)).
 
@@ -19,8 +18,10 @@
 
 🌐 Website: **[https://semrepo.org](https://semrepo.org/)**
 
+
 ## Contents
 
+- [SemRepo-V1 vs. SemRepo-V2: Key Differences](#semrepo-v1-vs-semrepo-v2-key-differences)
 - [Ontology and Metadata Descriptions](#ontology-and-metadata-descriptions)
 - [Key Statistics](#key-statistics)
 - [Construction and Validation Pipeline](#construction-and-validation-pipeline)
@@ -33,6 +34,22 @@
 
 ---
 
+## SemRepo-V1 vs. SemRepo-V2: Key Differences
+
+| Aspect | SemRepo-V1 | SemRepo-V2 |
+|---|---|---|
+| **Repository identity** | not distinguished | Separates persistent `Repository` entities from `RepositorySnapshot` entities, along with their temporal information |
+| **Repository activities** | Issues only; pull requests are not explicitly represented | Refines `Issue` modeling and introduces `PullRequest`; detailed temporal information (e.g., _creation_, _closing_, _merging_ timestamps) are included |
+| **Account representation** | Includes accounts unrelated to contributions (e.g., _watchers_, _forkers_) | Focuses on contribution-related accounts and adopts GitHub's account hierarchy for consistent representation |
+| **Collection provenance** | not modeled | Introduces `CollectionActivity` to record collection provenance and outcomes, and `SourceRepositoryLink` to track URL resolution and repository relocation; enabled the recovery of 13,384 (6.8%) repositories |
+| **External link modeling** | Generic source–target links | Introduces `ExternalLink` entities with relationship types, provenance, confidence scores, and supporting evidence |
+| **External link coverage** | 357,618 external links | 1,031,952 external links |
+| **Author linking** | Strict exact-name matching | Combines exact-name, reverse-name, and fuzzy matching; with estimated precision 98.1% via manual validation |
+| **Publication linking** | Links publications to LPWC only | Extends publication linking to both LPWC and SemOpenAlex, enabling richer bibliographic analysis including citations and fine-grained topic analysis. Titles, publication dates, LPWC tasks, and task-derived research areas (covers 4,127 distinct tasks and 108,519 papers) are recorded |
+| **Contributions** | Less differentiated representation of accounts and contributions | Introduces a structured account hierarchy and explicit `Contribution` entities |
+| **Ontology specification** | Less comprehensive specification of schema constraints | Explicitly defines property domains, ranges, datatypes, and functional characteristics |
+| **Repository characteristics** | Repository attributes represented with limited structural differentiation | Introduces dedicated classes for programming languages, language usage, licenses, and topics |
+| **Deduplication** | URL-based deduplication | Improved deduplication: URL normalization+repository accessibility checks+cross-collection reconciliation; removing ~7,494 duplicate and/or failed entries |
 
 ## Ontology and Metadata Descriptions
 
