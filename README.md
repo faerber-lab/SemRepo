@@ -1,7 +1,7 @@
 # SemRepo
 [![Award](https://img.shields.io/badge/Award-1st%20Place%20%F0%9F%8F%86-2da44e)](https://saxfdm.de/de/open-data-award-2026/)
 
-🏆 **Award:** SemRepo won **1st place in the [SaxFDM Open Data Award 2026](https://saxfdm.de/de/open-data-award-2026/)**! 🎉
+🏆 SemRepo won **1st place in the [SaxFDM Open Data Award 2026](https://saxfdm.de/de/open-data-award-2026/)**! 🎉
 
 > **📢 UPDATE (16.12.2026):** SemRepo has been updated to **SemRepo-V2**, see the summary of [key differences](#semrepo-v1-vs-semrepo-v2-key-differences). This README reflects the latest version. For the previous version, see [SemRepo v1.0.0](https://github.com/faerber-lab/SemRepo/tree/v1.0.0).
 
@@ -10,7 +10,7 @@
 [**SemRepo**](https://semrepo.org/) is a large-scale RDF knowledge graph of GitHub repositories linked to scientific research. SemRepo captures fine-grained repository-level metadata (e.g., _contributors, issues, programming languages_) and interlinks this information with external scholarly knowledge graphs: repositories are connected to publications in [LPWC](https://linkedpaperswithcode.com/) and [SemOpenAlex](https://semopenalex.org/), repository contributors are linked to their scholarly profiles in [SemOpenAlex](https://semopenalex.org/), and research artifacts (e.g., _datasets, experiments_) are linked via [MLSea KG](https://dtai-kg.github.io/MLSea-KGC/). **SemRepo-V2** features a redesigned ontology schema and enriched knowledge graph that addresses several limitations of its predecessor; see the summary of [key differences](#semrepo-v1-vs-semrepo-v2-key-differences): 
 We provide the following resources:
 
-1. **Data Dumps**: RDF dumps available on Figshare ([DOI:10.6084/m9.figshare.35397364](https://doi.org/10.6084/m9.figshare.35397364)) and Zenodo [DOI:10.5281/zenodo.15399467](https://doi.org/10.5281/zenodo.15399467). **_Zenodo Publication pending due to service disruption_; _we've contacted Zenodo and will update the DOI once service is restored_. Periodic updates are planned, see [Maintenance](#maintenance)).
+1. **Data Dumps**: RDF dumps available on Figshare ([DOI:10.6084/m9.figshare.35397364](https://doi.org/10.6084/m9.figshare.35397364)) and Zenodo [DOI:10.5281/zenodo.15399467](https://doi.org/10.5281/zenodo.15399467). **_Zenodo Publication pending due to service disruption_; _we've contacted Zenodo and will update the DOI once service is restored_. Periodic updates are planned, see [Maintenance](#maintenance).
 
 2. **Query Services**: Public access to the SemRepo knowledge graph via a SPARQL endpoint: [https://semrepo.org/sparql](https://semrepo.org/sparql).
 
@@ -125,7 +125,7 @@ We provide SPARQL query examples, including federated queries, for exploring Sem
 - **Ontology**: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
 - **Source Code**: [MIT License](https://opensource.org/licenses/MIT)
 
-SemRepo-V2 is released under the CC0 license to maximize reuse and interoperability; users are nevertheless encouraged to cite the associated publication and dataset, see [Citation](#citation).
+SemRepo-V2 is released under the CC0 license to maximize reuse and interoperability; _users are nevertheless encouraged to cite the associated publication and dataset_, see [Citation](#citation).
 
 ## Citation
 
@@ -147,13 +147,13 @@ _citation to be updated upon acceptance_
 
 ## FAIR, Sustainability, and Ethical Compliance
 
-SemRepo-V2 follows the FAIR data principles to support long-term usability of the resource. The dataset and its accompanying artefact are publicly available via Zenodo and Figshare, GitHub, and the project website through RDF dumps and public SPARQL endpoint. Interoperability is ensured through open standards (e.g., RDF, OWL, SHACL, SPARQL, VoID, DCAT) and interlinking with external scholarly knowledge graphs, while reusability is supported through open licensing and the release of the full construction pipeline. SemRepo provides versioned releases with periodic updates (annually or semi-annualy), accompanied by dissemination of each release via Github and website, see [Maintenance](#maintenance). 
+SemRepo-V2 follows the FAIR data principles to support long-term usability of the resource. The dataset and its accompanying artefact are publicly available via Zenodo and Figshare, GitHub, and the project website through RDF dumps and public SPARQL endpoint. Interoperability is ensured through open standards (e.g., RDF, OWL, SHACL, SPARQL, VoID, DCAT) and interlinking with external scholarly knowledge graphs, while reusability is supported through open licensing and the release of the full construction pipeline. SemRepo provides versioned releases with periodic updates, accompanied by dissemination of each release via Github and website, see [Maintenance](#maintenance). 
 
 SemRepo is constructed exclusively from publicly available software and scholarly metadata. We acknowledge that inherited biases and coverage limitations from upstream sources (e.g., GitHub and linked scholarly knowledge graphs) may affect representation across research communities and regions. See details: [Open Science & Compliance Overview](https://semrepo.org/index.php/open-science/)
 
 ## Maintenance
 
-SemRepo-V2 follows a versioned release cycle with periodic updates (annually or semi-annually, subject to resource availability). We adopt a snapshot-based update strategy to ensure consistency across releases. Updates involve re-harvesting and reprocessing the existing collection to refresh metadata and external links, while collection expansion is planned approximately every 2–3 years. Both are subject to upstream data availability and infrastructure constraints. Each release will be announced on the project website and GitHub.
+SemRepo-V2 follows a versioned release cycle with periodic updates (annually or semi-annually, subject to resource availability). We adopt a snapshot-based update strategy to ensure consistency across releases. Updates involve re-harvesting and reprocessing the existing collection to refresh metadata and external links, while collection expansion is planned approximately every 2–3 years. Both are subject to upstream data availability and infrastructure constraints. Each release will be announced on the [project website](https://semrepo.org/) and GitHub.
 
 SemRepo is maintained by the [Faerber Lab Research Group](https://faerber-lab.github.io/) at ScaDS.AI, TU Dresden.  
 📧 Contact: [michael.faerber@tu-dresden.de](mailto:michael.faerber@tu-dresden.de)
