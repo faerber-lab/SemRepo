@@ -48,6 +48,7 @@ We provide the following resources:
 | **Publication linking** | Links publications to LPWC only | Extends publication linking to both LPWC and SemOpenAlex, enabling richer bibliographic analysis including citations and fine-grained topic analysis. Titles, publication dates, LPWC tasks, and task-derived research areas (covers 4,127 distinct tasks and 108,519 papers) are recorded |
 | **KG Validation** | Standard syntactic and structural validity. | Improved validation: syntactic, SHACL-based structural validation, and competency question-based domain coverage validation (50 CQs); external linking accuracy and coverage are evaluated separately|
 | **Deduplication** | URL-based deduplication | Improved deduplication: URL normalization+repository accessibility checks+cross-collection reconciliation; removing ~7,494 duplicate and/or failed repositories |
+| **Machine-readable resource metadata** | VoID for dataset description | Extends metadata with DCAT and PROV-O alongside VoID, improving dataset discovery and reuse, indexing, and provenance representation. |
 | **Contributions** | Less differentiated representation of accounts and contributions | Introduces a structured account hierarchy and explicit `Contribution` entities |
 | **Repository characteristics** | Repository attributes represented with limited structural differentiation | Introduces dedicated classes for programming languages, language usage, licenses, and topics |
 
