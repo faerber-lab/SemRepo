@@ -129,7 +129,21 @@ SemRepo-V2 is released under the CC0 license to maximize reuse and interoperabil
 
 ## Citation
 
-_to be added upon acceptance_
+Figshare RDF Dump citation:
+
+```
+@article{semrepov2,
+author = "Yuni Susanti and Göktuğ Varan and Michael Färber",
+title = "{SemRepo-V2}",
+year = "2026",
+month = "12",
+url = "https://figshare.com/articles/dataset/SemRepo-V2/35397364",
+doi = "10.6084/m9.figshare.35397364.v1"
+}
+```
+
+_citation to be updated upon acceptance_
+
 
 ## FAIR, Sustainability, and Ethical Compliance
 
